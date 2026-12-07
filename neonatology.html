@@ -447,6 +447,78 @@ td.cc .status { justify-content: center; }
   .grid-tiles { grid-template-columns: repeat(4, 1fr); }
 }
 
+/* ---------- Rotations ---------- */
+.tile-wide { grid-column: 1 / -1; }
+@media (min-width: 900px) { .grid-tiles.three .tile-wide { grid-column: auto; } }
+.tile-wide .value { font-size: 22px; }
+.rota-notice ul { margin: 6px 0 10px; padding-left: 18px; }
+.rota-notice .btn-row { margin-top: 4px; }
+.type-btn.on { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.rota-req { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 12px; }
+.rota-list .rota-row { display: grid; grid-template-columns: 82px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 10px 18px; border-top: 1px solid var(--line); font-size: 14px; }
+.rota-list .rota-row:first-child { border-top: 0; }
+.rota-row.past { color: var(--ink-3); }
+.rota-row.now { background: var(--surface-2); font-weight: 700; }
+.rota-month { font-weight: 600; font-variant-numeric: tabular-nums; }
+.rota-block.away { display: inline-block; justify-self: start; background: var(--ink); color: #fff; border-radius: 8px; padding: 2px 9px; font-weight: 700; font-size: 13px; }
+.rota-row.past .rota-block.away { background: #5d6470; }
+.rota-tags { display: flex; gap: 6px; align-items: center; }
+table.rota { font-size: 12.5px; }
+table.rota th, table.rota td { padding: 5px 3px; text-align: center; border-top: 1px solid var(--line); }
+table.rota th.sticky { text-align: left; padding-left: 14px; min-width: 150px; max-width: 190px; white-space: normal; }
+table.rota thead th { font-size: 12px; color: var(--ink-3); padding-top: 12px; }
+table.rota thead th .yr { display: block; font-size: 10px; font-weight: 600; }
+table.rota .col-now { background: #eef1f6; }
+table.rota thead th.col-now { color: var(--ink); }
+.rota-grp th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-3); background: var(--surface-2) !important; padding-top: 10px !important; }
+.rota-grp td { background: var(--surface-2); }
+.rota-name a { color: var(--ink); text-decoration: none; font-weight: 700; font-size: 13.5px; }
+.rota-name a:hover { text-decoration: underline; }
+.rota-status { display: block; font-size: 11.5px; font-weight: 600; margin-top: 1px; }
+.rota-status.s-warning { color: var(--warning-ink); }
+.rota-status.s-good { color: var(--good-ink); }
+.rc { display: block; width: 100%; min-width: 58px; border: 1px solid var(--line); background: var(--surface); color: var(--ink-3); border-radius: 8px; padding: 7px 3px; font: inherit; font-size: 11.5px; font-weight: 600; line-height: 1.15; cursor: default; position: relative; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+button.rc { cursor: pointer; }
+button.rc:hover { border-color: var(--ink-3); }
+.rc.away { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 700; }
+.rc.now { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--ink); }
+.rc.chg::after { content: ""; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: var(--warning); box-shadow: 0 0 0 1.5px #fff; }
+td.rc-out { background: repeating-linear-gradient(135deg, transparent 0 4px, var(--line) 4px 5px); }
+
+/* ---------- Teaching feedback ---------- */
+.tf-body { display: flex; gap: 18px; padding: 4px 18px 18px; flex-wrap: wrap; align-items: flex-start; }
+.tf-qr { width: 168px; height: 168px; flex: none; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 8px; display: grid; place-items: center; text-align: center; }
+.tf-qr svg { width: 100%; height: 100%; display: block; }
+.tf-side { flex: 1 1 220px; min-width: 0; }
+.tf-count { font-size: 15px; font-weight: 700; color: var(--ink-2); }
+.tf-count .num { font-size: 34px; font-weight: 800; color: var(--area, var(--ink)); letter-spacing: -0.02em; margin-right: 4px; }
+.tf-link { display: flex; gap: 8px; }
+.tf-link input { flex: 1; min-width: 0; border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 10px; font-size: 13px; color: var(--ink-2); background: var(--surface-2); }
+.tf-q-card h3 { display: flex; gap: 10px; align-items: baseline; font-size: 15.5px; line-height: 1.35; }
+.tf-n { flex: none; display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 9px; background: var(--area, #0f5e63); color: #fff; font-size: 13px; font-weight: 800; }
+/* attendee page */
+.tf-page { min-height: 100vh; background: var(--bg); }
+.tf-main { max-width: 640px; margin: 0 auto; padding: 32px 18px 64px; }
+.tf-center { text-align: center; }
+.tf-title { text-align: center; font-size: 40px; letter-spacing: -0.03em; margin-top: 10px; }
+.tf-session { margin: 26px 0 18px; padding: 14px; border-radius: 24px; background: var(--area, #0f5e63); }
+.tf-session dl { margin: 0; background: #fff; border-radius: 16px; padding: 16px 18px; display: grid; gap: 12px; }
+.tf-session dt { font-size: 11.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+.tf-session dd { margin: 2px 0 0; font-size: 19px; font-weight: 700; line-height: 1.25; }
+.tf-guide { font-size: 14.5px; color: var(--ink-2); margin: 0 0 6px; }
+.tf-q { display: flex; gap: 10px; align-items: baseline; font-size: 17px; font-weight: 700; line-height: 1.3; margin: 22px 0 10px; }
+.tf-page textarea { width: 100%; min-height: 96px; border: 1px solid var(--line-2); border-radius: 14px; padding: 13px 14px; font: inherit; font-size: 16px; background: var(--surface); resize: vertical; }
+.tf-page textarea:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(21, 24, 29, 0.1); }
+.tf-page .warn { font-size: 12.5px; color: var(--critical-ink); margin-top: 5px; font-weight: 600; }
+.tf-send { margin-top: 26px; padding: 15px 20px; font-size: 16px; border-radius: 999px; }
+.tf-note { font-size: 12.5px; color: var(--ink-3); text-align: center; margin-top: 12px; }
+.tf-msg { margin-top: 32px; text-align: center; }
+.tf-msg h2 { font-size: 26px; margin-bottom: 6px; }
+.kv-print { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 20px; margin: 0 0 14px; }
+.kv-print dt { font-size: 10px; text-transform: uppercase; letter-spacing: 0.06em; color: #555; }
+.kv-print dd { margin: 0; font-weight: 700; }
+@media print { .tf-print-head h1 { font-size: 22px; margin: 2px 0 10px; } .tf-q-card { break-inside: avoid; } .print-only.kv-print { display: grid !important; } }
+
 </style>
 </head>
 <body>
@@ -463,19 +535,17 @@ const SAMPLE_CURRICULUM = {
   "name": "Neonatology Fellowship",
   "centre": "Proof of concept centre",
   "country": "Kenya",
-  "curriculumSource": "SAMPLE ONLY - adapted from the IAP Neonatology Fellowship course contents. Replace with the programme's own curriculum.",
-  "regulator": "KMPDC"
+  "curriculumSource": "Programme structure from the centre (Dec 2026). Procedure targets, topics and assessment forms are still SAMPLE placeholders until the centre's own curriculum and forms are loaded.",
+  "regulator": "KMPDC",
+  "years": 2,
+  "yearStartMonth": 9,
+  "structureNote": "Two years, starting in September. One-month blocks. Year 1 mainly NICU with one research and one radiology block. Year 2: maternal-fetal medicine, paediatric surgery, paediatric cardiology, community neonatology, two research blocks and one junior neonatology block; the rest NICU. Examinations in July of each year."
  },
  "tracks": [
   {
-   "id": "md",
-   "name": "MMed / MD / DNB entry (12 months)",
-   "months": 12
-  },
-  {
-   "id": "dch",
-   "name": "DCH entry (18 months)",
-   "months": 18
+   "id": "nf",
+   "name": "Neonatology fellowship (2 years)",
+   "months": 24
   }
  ],
  "attendance": {
@@ -706,24 +776,10 @@ const SAMPLE_CURRICULUM = {
    "mandatory": false
   }
  ],
- "rotations": [
-  {
-   "id": "obs",
-   "name": "Obstetrics",
-   "days": 15,
-   "mandatory": false
-  },
-  {
-   "id": "surg",
-   "name": "Paediatric surgery",
-   "days": 15,
-   "mandatory": false
-  }
- ],
  "cpd": {
-  "annualPoints": 50,
+  "annualPoints": null,
   "yearStartMonth": 1,
-  "note": "KMPDC requires at least 50 CPD points per calendar year (1 January to 31 December). Claim points on the KMPDC portal as well; this diary is the fellow's own record.",
+  "note": "A diary of CPD activity. The programme sets no points target; KMPDC points are claimed on the KMPDC portal.",
   "activityTypes": [
    {
     "id": "conference",
@@ -1343,6 +1399,15 @@ const SAMPLE_CURRICULUM = {
   "realSim": [
    "Real",
    "Simulation"
+  ],
+  "examResult": [
+   "Pass",
+   "Fail",
+   "Awaiting result"
+  ],
+  "examAttempt": [
+   "First attempt",
+   "Resit"
   ]
  },
  "entryTypes": [
@@ -1522,7 +1587,12 @@ const SAMPLE_CURRICULUM = {
      "label": "Notes",
      "type": "textarea"
     }
-   ]
+   ],
+   "feedback": {
+    "when": {
+     "role": "Presented"
+    }
+   }
   },
   {
    "id": "cpd",
@@ -1638,6 +1708,65 @@ const SAMPLE_CURRICULUM = {
    "attachments": true
   },
   {
+   "id": "exam",
+   "name": "Examination",
+   "area": "assessments",
+   "signoff": "required",
+   "title": "{exam}",
+   "subtitle": "{result}",
+   "signoffLabels": {
+    "who": "Send for verification to",
+    "signed": "Verified",
+    "pending": "Awaiting verification",
+    "returned": "Not verified",
+    "approve": "Verify",
+    "decline": "Return",
+    "heading": "Result verification",
+    "hint": "A supervisor or the programme director checks the result letter and verifies it."
+   },
+   "fields": [
+    {
+     "key": "exam",
+     "label": "Examination",
+     "type": "select",
+     "source": "exams",
+     "required": true
+    },
+    {
+     "key": "date",
+     "label": "Date sat",
+     "type": "date",
+     "required": true
+    },
+    {
+     "key": "result",
+     "label": "Result",
+     "type": "select",
+     "source": "lists.examResult",
+     "required": true
+    },
+    {
+     "key": "score",
+     "label": "Score (%)",
+     "type": "number",
+     "min": 0,
+     "max": 100,
+     "step": 0.5
+    },
+    {
+     "key": "attempt",
+     "label": "Attempt",
+     "type": "select",
+     "source": "lists.examAttempt"
+    },
+    {
+     "key": "notes",
+     "label": "Notes",
+     "type": "textarea"
+    }
+   ]
+  },
+  {
    "id": "teaching",
    "name": "Teaching session",
    "plural": "Teaching",
@@ -1683,42 +1812,8 @@ const SAMPLE_CURRICULUM = {
      "type": "textarea"
     }
    ],
-   "attachments": true
-  },
-  {
-   "id": "rotation",
-   "name": "Rotation",
-   "plural": "Rotations",
-   "signoff": "required",
-   "title": "{rotation}",
-   "subtitle": "{from} to {to}",
-   "fields": [
-    {
-     "key": "rotation",
-     "label": "Rotation",
-     "type": "select",
-     "source": "rotations",
-     "required": true
-    },
-    {
-     "key": "from",
-     "label": "From",
-     "type": "date",
-     "required": true
-    },
-    {
-     "key": "to",
-     "label": "To",
-     "type": "date",
-     "required": true
-    },
-    {
-     "key": "notes",
-     "label": "Notes",
-     "type": "textarea"
-    }
-   ],
-   "attachments": true
+   "attachments": true,
+   "feedback": true
   },
   {
    "id": "milestone",
@@ -1841,35 +1936,6 @@ const SAMPLE_CURRICULUM = {
    }
   }
  ],
- "cpdRequirements": [
-  {
-   "id": "conf",
-   "label": "State, national or regional conference attended",
-   "where": {
-    "activityType": "conference"
-   },
-   "min": 1
-  },
-  {
-   "id": "cme",
-   "label": "CME programmes attended",
-   "where": {
-    "activityType": "cme"
-   },
-   "min": 3
-  },
-  {
-   "id": "present",
-   "label": "Paper or poster presented",
-   "where": {
-    "presented": [
-     "Oral presentation",
-     "Poster"
-    ]
-   },
-   "min": 1
-  }
- ],
  "teachingTarget": {
   "perMonth": 1
  },
@@ -1924,10 +1990,64 @@ const SAMPLE_CURRICULUM = {
  ],
  "assessmentForms": [
   {
+   "id": "formative",
+   "name": "Quarterly formative",
+   "fullName": "Quarterly formative assessment",
+   "schedule": "quarterly",
+   "byRole": "supervisor",
+   "placeholder": true,
+   "placeholderNote": "Draft form. It will be replaced with the programme's own quarterly formative assessment form.",
+   "title": "{period}",
+   "context": [
+    {
+     "key": "date",
+     "label": "Date of assessment",
+     "type": "date",
+     "required": true
+    },
+    {
+     "key": "period",
+     "label": "Quarter",
+     "type": "text",
+     "auto": "quarter"
+    }
+   ],
+   "domains": [
+    [
+     "knowledge",
+     "Clinical knowledge and decision-making"
+    ],
+    [
+     "skills",
+     "Procedural skills"
+    ],
+    [
+     "comms",
+     "Communication with families and the team"
+    ],
+    [
+     "teamwork",
+     "Teamwork and leadership"
+    ],
+    [
+     "prof",
+     "Professionalism and reliability"
+    ],
+    [
+     "teaching",
+     "Teaching and supervision of juniors"
+    ],
+    [
+     "academic",
+     "Academic activity, research and QI"
+    ]
+   ]
+  },
+  {
    "id": "minicex",
    "name": "Mini-CEX",
    "fullName": "Mini clinical evaluation exercise",
-   "perYear": 6,
+   "perYear": 0,
    "title": "{focus}",
    "context": [
     {
@@ -1991,13 +2111,14 @@ const SAMPLE_CURRICULUM = {
      "care",
      "Overall clinical care"
     ]
-   ]
+   ],
+   "optional": true
   },
   {
    "id": "dops",
    "name": "DOPS",
    "fullName": "Direct observation of procedural skills",
-   "perYear": 6,
+   "perYear": 0,
    "title": "{procedure}",
    "context": [
     {
@@ -2072,13 +2193,14 @@ const SAMPLE_CURRICULUM = {
      "team",
      "Communication with the team"
     ]
-   ]
+   ],
+   "optional": true
   },
   {
    "id": "cbd",
    "name": "CbD",
    "fullName": "Case-based discussion",
-   "perYear": 6,
+   "perYear": 0,
    "title": "{diagnosis}",
    "context": [
     {
@@ -2134,13 +2256,14 @@ const SAMPLE_CURRICULUM = {
      "prof",
      "Professionalism"
     ]
-   ]
+   ],
+   "optional": true
   },
   {
    "id": "teachobs",
    "name": "Teaching observation",
    "fullName": "Teaching observation",
-   "perYear": 2,
+   "perYear": 0,
    "title": "{topic}",
    "context": [
     {
@@ -2198,13 +2321,14 @@ const SAMPLE_CURRICULUM = {
      "feedback",
      "Seeks and responds to feedback"
     ]
-   ]
+   ],
+   "optional": true
   },
   {
    "id": "resuslead",
    "name": "Resuscitation leadership",
    "fullName": "Resuscitation team leadership assessment",
-   "perYear": 3,
+   "perYear": 0,
    "title": "{scenario}",
    "context": [
     {
@@ -2267,7 +2391,8 @@ const SAMPLE_CURRICULUM = {
      "debrief",
      "Leads the debrief"
     ]
-   ]
+   ],
+   "optional": true
   }
  ],
  "msf": {
@@ -2506,23 +2631,23 @@ const SAMPLE_CURRICULUM = {
   }
  ],
  "reviews": {
-  "scaleWithTrack": true,
+  "scaleWithTrack": false,
   "points": [
    {
-    "id": "mid",
-    "name": "Mid-point review",
-    "atMonth": 6
+    "id": "y1",
+    "name": "End of year 1 summative assessment",
+    "atMonth": 12
    },
    {
-    "id": "final",
-    "name": "End-of-fellowship review",
-    "atMonth": 12
+    "id": "y2",
+    "name": "End of year 2 summative assessment",
+    "atMonth": 24
    }
   ],
   "outcomes": [
    {
     "id": "satisfactory",
-    "name": "Satisfactory progress",
+    "name": "Satisfactory: progresses to the next year",
     "tone": "good"
    },
    {
@@ -2564,6 +2689,98 @@ const SAMPLE_CURRICULUM = {
    "Satisfactory progress",
    "Some concerns: targets needed",
    "Significant concerns"
+  ],
+  "placeholderNote": "Draft form. It will be replaced with the programme's own end-of-year summative assessment."
+ },
+ "rota": {
+  "note": "The programme director plans each fellow's one-month blocks. Months left unplanned count as the default block (NICU). Fellows see any change on their home page until they acknowledge it.",
+  "defaultBlock": "nicu",
+  "blocks": [
+   {
+    "id": "nicu",
+    "name": "NICU",
+    "short": "NICU"
+   },
+   {
+    "id": "research",
+    "name": "Research",
+    "short": "Research"
+   },
+   {
+    "id": "radiology",
+    "name": "Radiology",
+    "short": "Radiology"
+   },
+   {
+    "id": "mfm",
+    "name": "Maternal-fetal medicine",
+    "short": "MFM"
+   },
+   {
+    "id": "psurg",
+    "name": "Paediatric surgery",
+    "short": "Paeds surg"
+   },
+   {
+    "id": "pcardio",
+    "name": "Paediatric cardiology",
+    "short": "Cardiology"
+   },
+   {
+    "id": "community",
+    "name": "Community neonatology",
+    "short": "Community"
+   },
+   {
+    "id": "junior",
+    "name": "Junior neonatology",
+    "short": "Junior neo"
+   }
+  ],
+  "required": [
+   {
+    "year": 1,
+    "blocks": {
+     "research": 1,
+     "radiology": 1
+    }
+   },
+   {
+    "year": 2,
+    "blocks": {
+     "mfm": 1,
+     "psurg": 1,
+     "pcardio": 1,
+     "community": 1,
+     "research": 2,
+     "junior": 1
+    }
+   }
+  ]
+ },
+ "exams": [
+  {
+   "id": "y1",
+   "name": "Year 1 examination",
+   "year": 1,
+   "month": 7
+  },
+  {
+   "id": "y2",
+   "name": "Year 2 (exit) examination",
+   "year": 2,
+   "month": 7
+  }
+ ],
+ "teachingFeedback": {
+  "formTitle": "Evaluation form for teaching and presentations",
+  "guide": "Please take the time to give constructive feedback. It helps the presenter and the teaching organisation improve future events. Your answers are anonymous.",
+  "questions": [
+   "Session setting, facilities etc",
+   "Were the objectives of the session identified and were these met?",
+   "Was the delivery effective and clear? If handouts were used, were these useful?",
+   "What aspects of the session were useful i.e. were there learning and change of practice points?",
+   "Any other comments?"
   ]
  }
 };
@@ -2596,7 +2813,7 @@ const FIREBASE_CONFIG = {
    (see email-service.gs and SETUP.md). Leave null until it's deployed. */
 const MAIL_SERVICE_URL = null;
 const FIREBASE_SDK = "https://www.gstatic.com/firebasejs/13.4.0";
-const APP_VERSION = "0.5.0 (design C)";
+const APP_VERSION = "0.7.0 (teaching feedback)";
 
 /* ---------- small utilities shared by all modules ---------- */
 const uidGen = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -2639,7 +2856,7 @@ function visibleEntries(me, entries) {
 class DemoStore {
   constructor() {
     this.mode = "demo";
-    this.key = "neo-portfolio-demo-v5";
+    this.key = "neo-portfolio-demo-v7";
     this.sessionKey = "neo-portfolio-demo-session";
     this.ls = safeStorage();
     this.listeners = new Set();
@@ -3068,14 +3285,32 @@ function buildDemoData() {
   const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const monthsAgo = (m) => { const d = new Date(today); d.setMonth(d.getMonth() - m); d.setDate(1); return iso(d); };
   const cur = SAMPLE_CURRICULUM;
+  // The programme starts each September: year 1 fellows started this academic year, year 2 the one before.
+  const ayStartMonth = ((cur.programme || {}).yearStartMonth || 9) - 1;
+  const ayYear = today.getMonth() >= ayStartMonth ? today.getFullYear() : today.getFullYear() - 1;
+  const y1Start = iso(new Date(ayYear, ayStartMonth, 1));
+  const y2Start = iso(new Date(ayYear - 1, ayStartMonth, 1));
+  const track = cur.tracks[0].id;
 
+  const F = (id, name, email, startDate, supervisorIds) => ({ id, name, email, role: "fellow", track, startDate, supervisorIds });
   const users = [
     { id: "u-pd", name: "Dr Grace Wambui", email: "pd@demo.neo", role: "pd" },
     { id: "u-s1", name: "Dr Peter Kamau", email: "p.kamau@demo.neo", role: "supervisor" },
     { id: "u-s2", name: "Dr Esther Achieng", email: "e.achieng@demo.neo", role: "supervisor" },
-    { id: "u-f1", name: "Dr Brian Mutua", email: "b.mutua@demo.neo", role: "fellow", track: "md", startDate: monthsAgo(7), supervisorIds: ["u-s1"] },
-    { id: "u-f2", name: "Dr Faith Njeri", email: "f.njeri@demo.neo", role: "fellow", track: "md", startDate: monthsAgo(5), supervisorIds: ["u-s2"] },
-    { id: "u-f3", name: "Dr Kevin Ochieng", email: "k.ochieng@demo.neo", role: "fellow", track: "dch", startDate: monthsAgo(3), supervisorIds: ["u-s1", "u-s2"] }
+    { id: "u-s3", name: "Dr Samuel Kiprop", email: "s.kiprop@demo.neo", role: "supervisor" },
+    { id: "u-s4", name: "Dr Mary Wanjiku", email: "m.wanjiku@demo.neo", role: "supervisor" },
+    { id: "u-s5", name: "Dr Joseph Odhiambo", email: "j.odhiambo@demo.neo", role: "supervisor" },
+    F("u-f1", "Dr Brian Mutua", "b.mutua@demo.neo", y2Start, ["u-s1"]),
+    F("u-f2", "Dr Faith Njeri", "f.njeri@demo.neo", y2Start, ["u-s2"]),
+    F("u-f3", "Dr Kevin Ochieng", "k.ochieng@demo.neo", y2Start, ["u-s1", "u-s2"]),
+    F("u-f4", "Dr Amina Hassan", "a.hassan@demo.neo", y2Start, ["u-s3"]),
+    F("u-f5", "Dr Daniel Kiplagat", "d.kiplagat@demo.neo", y2Start, ["u-s4"]),
+    F("u-f6", "Dr Mercy Chebet", "m.chebet@demo.neo", y2Start, ["u-s5"]),
+    F("u-f7", "Dr John Mwangi", "j.mwangi@demo.neo", y2Start, ["u-s3"]),
+    F("u-f8", "Dr Lucy Akinyi", "l.akinyi@demo.neo", y1Start, ["u-s4"]),
+    F("u-f9", "Dr Paul Otieno", "p.otieno@demo.neo", y1Start, ["u-s5"]),
+    F("u-f10", "Dr Ruth Nyambura", "r.nyambura@demo.neo", y1Start, ["u-s1"]),
+    F("u-f11", "Dr Victor Kimani", "v.kimani@demo.neo", y1Start, ["u-s2"])
   ].map((u) => ({ supervisorIds: [], track: null, startDate: null, active: true, createdAt: nowIso(), ...u }));
 
   const entries = [];
@@ -3100,17 +3335,18 @@ function buildDemoData() {
   const bwFor = (ga) => cur.lists.bwBand[ga < 28 ? 0 : ga < 31 ? 1 : ga < 36 ? 2 : 3];
 
   // Each fellow gets a different level of activity so the dashboards differ.
-  const profiles = { "u-f1": 1.3, "u-f2": 0.6, "u-f3": 1.2 };
+  const profiles = { "u-f1": 1.3, "u-f2": 0.6, "u-f3": 1.2, "u-f4": 1.0, "u-f5": 0.9, "u-f6": 1.1, "u-f7": 0.85, "u-f8": 1.0, "u-f9": 1.2, "u-f10": 0.8, "u-f11": 1.0 };
   users.filter((u) => u.role === "fellow").forEach((f) => {
     const eff = profiles[f.id];
     const months = (today - new Date(f.startDate)) / (30.44 * 864e5);
     const track = cur.tracks.find((t) => t.id === f.track);
     const frac = Math.min(1, months / track.months);
     const signer = f.supervisorIds[0];
-    let returnedLeft = 2;
+    let returnedLeft = ["u-f1", "u-f2"].includes(f.id) ? 2 : 1;
 
     cur.procedures.forEach((p) => {
-      const n = Math.round((p.target || 1) * frac * eff * (0.7 + rnd() * 0.6));
+      // ~86% end up signed off, so log a little over the expected number
+      const n = Math.round((p.target || 1) * frac * eff * (1.08 + rnd() * 0.4));
       for (let i = 0; i < n; i++) {
         const r = rnd();
         let status = r < 0.86 ? "signed" : r < 0.97 ? "pending" : "returned";
@@ -3128,8 +3364,8 @@ function buildDemoData() {
 
     cur.academicTypes.forEach((a) => {
       const per = a.perMonth || (a.perWeek || 0) * 52 / 12;
-      const nPres = Math.round(per * months * eff * (0.85 + rnd() * 0.3));
-      const nAtt = Math.round(per * months * 0.3);
+      const nPres = Math.round(per * months * eff * (1 + rnd() * 0.25));
+      const nAtt = Math.round(per * months * 0.1);
       for (let i = 0; i < nPres + nAtt; i++) {
         add(f, "academic", { activity: a.id, role: i < nPres ? "Presented" : "Attended", date: dayBetween(f.startDate), topic: pick(["Surfactant strategies", "Neonatal sepsis guideline", "Therapeutic hypothermia", "Kangaroo mother care", "PDA management", "Neonatal jaundice", "Feeding the preterm infant"]) }, "logged", null, null);
       }
@@ -3151,8 +3387,8 @@ function buildDemoData() {
       add(f, "cpd", { title: t === "conference" ? "Kenya Paediatric Association annual conference" : t === "cme" ? "Neonatal CME" : "Online module: neonatal ventilation", activityType: t, date: dayBetween(monthsAgo(Math.min(11, today.getMonth()))), level: t === "conference" ? "National" : "Local", points: t === "conference" ? 10 : t === "workshop" ? 6 : 3, kmpdc: "Yes", presented: t === "conference" && rnd() < 0.5 ? "Poster" : "No" }, "logged", null, null);
     }
 
-    if (eff > 0.6) add(f, "course", { course: "nrp", date: dayBetween(f.startDate), provider: "Kenya Paediatric Association" }, "signed", signer, { decision: "signed", by: signer, byName: supName(signer), at: nowIso(), comment: "Certificate seen." });
-    if (eff > 0.9) add(f, "course", { course: "qi", date: dayBetween(f.startDate) }, "pending", signer, null);
+    if (eff > 0.6 && !(f.id === "u-f10")) add(f, "course", { course: "nrp", date: dayBetween(f.startDate), provider: "Kenya Paediatric Association" }, "signed", signer, { decision: "signed", by: signer, byName: supName(signer), at: nowIso(), comment: "Certificate seen." });
+    if (eff > 0.7 && months > 5) add(f, "course", { course: "qi", date: dayBetween(f.startDate) }, eff > 1.15 ? "pending" : "signed", signer, eff > 1.15 ? null : { decision: "signed", by: signer, byName: supName(signer), at: nowIso(), comment: "Certificate seen." });
     for (let i = 0; i < Math.round(months * eff); i++) {
       add(f, "teaching", { date: dayBetween(f.startDate), topic: pick(["Neonatal resuscitation", "Thermal care", "Breastfeeding support", "Recognising sepsis"]), audience: pick(cur.lists.teachingAudience.slice(0, 4)), format: pick(["Bedside teaching", "Small group", "Lecture"]), minutes: 30 + 15 * Math.floor(rnd() * 4) }, "logged", null, null);
     }
@@ -3163,6 +3399,12 @@ function buildDemoData() {
       const ls = new Date(today.getTime() + 9 * 864e5), le = new Date(today.getTime() + 13 * 864e5);
       add(f, "absence", { absenceType: "study", from: iso(ls), to: iso(le), notes: "Neonatal ventilation course, Nairobi" }, "pending", signer, null);
       add(f, "absence", { absenceType: "annual", from: iso(new Date(today.getTime() + 30 * 864e5)), to: iso(new Date(today.getTime() + 34 * 864e5)) }, "pending", f.supervisorIds[1] || signer, null);
+    }
+    // Year 1 examination (July) for fellows now in year 2
+    if (f.startDate === y2Start) {
+      const examDay = iso(new Date(ayYear, 6, 14));
+      const fail = f.id === "u-f2";
+      add(f, "exam", { exam: "y1", date: examDay, result: fail ? "Fail" : "Pass", score: fail ? 44 : Math.round(58 + rnd() * 22), attempt: "First attempt" }, "signed", signer, { decision: "signed", by: signer, byName: supName(signer), at: nowIso(), comment: "Result letter seen." });
     }
   });
 
@@ -3178,9 +3420,29 @@ function buildDemoData() {
     const months = (today - new Date(f.startDate)) / (30.44 * 864e5);
     const frac = Math.min(1, months / track.months);
     const signer = f.supervisorIds[0];
+    const win = trainingWindow(f, cur, today);
     (cur.assessmentForms || []).forEach((form) => {
-      const target = Math.max(1, Math.round(form.perYear * track.months / 12));
-      const n = Math.round(target * frac * eff);
+      if (form.schedule === "quarterly") {
+        // One per completed quarter; Faith and John have each missed one, Ruth and Victor's first is not done yet.
+        const quarters = Math.floor(win.monthsElapsed / 3);
+        for (let q = 0; q < quarters; q++) {
+          if (f.id === "u-f2" && q === quarters - 1) continue;
+          if (f.id === "u-f7" && q === 2) continue;
+          if ((f.id === "u-f10" || f.id === "u-f11") && q === quarters - 1) continue;
+          const d = new Date(win.start); d.setMonth(d.getMonth() + q * 3 + 2); d.setDate(10 + Math.floor(rnd() * 12));
+          const ratings = {};
+          form.domains.forEach(([dm]) => { ratings[dm] = scaleFor(eff); });
+          const latest = q === quarters - 1;
+          const a = { id: uidGen() + "q" + assessments.length, formId: form.id, fellowId: f.id, assessorId: signer, viewers: [...f.supervisorIds], status: latest && rnd() < 0.5 ? "completed" : "closed",
+            request: { date: iso(d), period: quarterName(win, q) },
+            form: { by: signer, byName: supName(signer), at: d.toISOString(), ratings, overall: pick(eff > 1 ? ["indirect", "independent"] : ["direct", "indirect"]), strengths: pick(strengthsPool), development: pick(devPool), actions: pick(actionPool) },
+            createdBy: signer, createdAt: d.toISOString(), updatedAt: d.toISOString() };
+          if (a.status === "closed") a.reflection = { text: "Discussed with my supervisor; agreed the actions above.", at: d.toISOString() };
+          assessments.push(a);
+        }
+        return;
+      }
+      const n = Math.round((0.5 + rnd() * 2.5) * frac * 2 * eff * (form.id === "teachobs" ? 0.5 : 1));
       for (let i = 0; i < n; i++) {
         const req = {};
         form.context.forEach((x) => {
@@ -3200,8 +3462,8 @@ function buildDemoData() {
         assessments.push(a);
       }
     });
-    // one outstanding request each
-    const form = cur.assessmentForms ? cur.assessmentForms[f.id === "u-f2" ? 0 : 4] : null;
+    // an outstanding request for three of the fellows
+    const form = ["u-f1", "u-f2", "u-f3"].includes(f.id) ? (cur.assessmentForms || []).find((x) => x.id === (f.id === "u-f2" ? "minicex" : "resuslead")) : null;
     if (form) assessments.push({ id: uidGen() + "r" + f.id, formId: form.id, fellowId: f.id, assessorId: signer, viewers: [...f.supervisorIds], status: "requested", request: form.id === "resuslead" ? { date: iso(today), realSim: "Simulation", scenario: "Preterm delivery at 27 weeks needing PPV" } : { date: iso(today), focus: "Admission of a baby with respiratory distress", setting: "NICU", complexity: "Moderate" }, createdBy: f.id, createdAt: nowIso(), updatedAt: nowIso() });
   });
 
@@ -3213,14 +3475,14 @@ function buildDemoData() {
   const strengthsM = ["Always approachable, even at 3am.", "Explains things to parents kindly and clearly.", "Calm in emergencies and leads the team well.", "Takes time to teach the nurses at the bedside.", "Very reliable at handover.", "Thorough and safe on ward rounds.", "Listens to nursing concerns and acts on them.", "Good with families of very preterm babies."];
   const developM = ["Could delegate more during busy shifts.", "Sometimes leaves documentation until the end of the shift.", "Could involve nurses more in ward-round decisions.", "Speak up earlier when the unit is short-staffed.", "Explain plans to junior doctors in more detail."];
   if (m) {
-    [["u-f1", "released", 11, 12], ["u-f2", "open", 6, 9]].forEach(([fid, status, nResp, nRaters]) => {
+    [["u-f1", "released", 11, 12], ["u-f2", "open", 6, 9], ["u-f3", "released", 10, 11], ["u-f4", "released", 11, 12], ["u-f5", "released", 10, 10], ["u-f6", "released", 12, 13], ["u-f7", "released", 10, 11]].forEach(([fid, status, nResp, nRaters]) => {
       const f = users.find((u) => u.id === fid);
       const eff = profiles[fid];
       const msfId = "msf-" + fid;
       const self = { ratings: {}, answers: { strengths: "Communication with families.", develop: "Delegation and time management." }, at: nowIso() };
       m.domains.forEach(([d]) => { self.ratings[d] = pick(["meets", "meets", "above", "below"]); });
       const q = toStoredQ(m);
-      const started = new Date(today.getTime() - (status === "open" ? 40 : 60) * 864e5).toISOString();
+      const started = new Date(today.getTime() - (status === "open" ? 40 : 60 + 30 * Math.floor(rnd() * 6)) * 864e5).toISOString();
       const round = { id: msfId, fellowId: fid, fellowName: f.name, viewers: [...f.supervisorIds], status, minResponses: m.minResponses, questionnaire: q, self, createdAt: started, updatedAt: started };
       const responses = [];
       for (let i = 0; i < nRaters; i++) {
@@ -3251,7 +3513,9 @@ function buildDemoData() {
 
   /* ----- projects, documents and reviews ----- */
   const projects = [], reviews = [];
-  const projTitles = { "u-f1": "Reducing admission hypothermia in preterm infants", "u-f2": "Improving time to first antibiotics in suspected sepsis", "u-f3": "Increasing kangaroo mother care hours in SCBU" };
+  const projTitles = { "u-f1": "Reducing admission hypothermia in preterm infants", "u-f2": "Improving time to first antibiotics in suspected sepsis", "u-f3": "Increasing kangaroo mother care hours in SCBU",
+    "u-f4": "Delayed cord clamping in preterm births", "u-f5": "Reducing unplanned extubations", "u-f6": "Early breast milk expression after preterm birth", "u-f7": "Hand hygiene compliance in NICU",
+    "u-f8": "Timely glucose checks in at-risk newborns", "u-f9": "Reducing CPAP-related nasal injury", "u-f10": "Discharge checklist for preterm infants", "u-f11": "Admission temperature in outborn babies" };
   users.filter((u) => u.role === "fellow").forEach((f) => {
     const eff = profiles[f.id];
     const signer = f.supervisorIds[0];
@@ -3268,7 +3532,7 @@ function buildDemoData() {
     (cur.documents || []).forEach((d, i) => {
       if (!d.required) return;
       if (eff < 0.7 && (d.id === "indemnity" || d.id === "agreement")) return;
-      if (eff < 1.1 && eff > 0.7 && d.id === "agreement") return;
+      if (["u-f10", "u-f7"].includes(f.id) && d.id === "agreement") return;
       const issued = d.renewsAnnually ? `${today.getFullYear()}-01-0${2 + (i % 7)}` : dayBetween(monthsAgo(30));
       const expiry = d.expires ? (eff < 0.7 ? iso(new Date(today.getTime() - 20 * 864e5)) : `${today.getFullYear() + 1}-06-30`) : "";
       const data = { docType: d.id, issued };
@@ -3276,13 +3540,13 @@ function buildDemoData() {
       const st = rnd() < 0.6 ? "signed" : "logged";
       add(f, "document", data, st, st === "signed" ? signer : null, st === "signed" ? { decision: "signed", by: signer, byName: supName(signer), at: nowIso(), comment: "Original seen." } : null);
     });
-    if (f.id === "u-f1" || f.id === "u-f2") {
+    if (f.startDate === y2Start && f.id !== "u-f3") {
       const ev = evaluateFellow(f, entries, cur, today, { assessments, msf });
-      const r = { id: `rev-${f.id}`, fellowId: f.id, viewers: [...f.supervisorIds], pointId: "mid", title: "Mid-point review", createdBy: "u-pd", createdAt: nowIso(), updatedAt: nowIso(),
+      const r = { id: `rev-${f.id}`, fellowId: f.id, viewers: [...f.supervisorIds], pointId: "y1", title: "End of year 1 summative assessment", createdBy: "u-pd", createdAt: nowIso(), updatedAt: nowIso(),
         self: { answers: { achievements: "Confident with intubation and UVC lines; led two resuscitations.", challenges: "Finding time for the QI project during busy weeks.", goals: "Complete the second PDSA cycle and present at the perinatal meeting." }, at: nowIso() } };
-      if (f.id === "u-f1") {
-        r.supervisor = { text: "Brian has made excellent progress and is well regarded by the nursing team.", recommendation: "Satisfactory progress", by: signer, byName: supName(signer), at: nowIso() };
-        r.outcome = { outcomeId: "satisfactory", comments: "On track across all areas.", targets: ["Complete QI project PDSA cycle 2", "Lead one teaching session for nursing staff each month"], panel: "Dr Grace Wambui (PD), Dr Peter Kamau", by: "u-pd", byName: "Dr Grace Wambui", at: nowIso() };
+      if (f.id !== "u-f2") {
+        r.supervisor = { text: `${f.name.replace("Dr ", "")} has made good progress and is well regarded by the nursing team.`, recommendation: "Satisfactory progress", by: signer, byName: supName(signer), at: nowIso() };
+        r.outcome = { outcomeId: "satisfactory", comments: "Passed the year 1 examination; on track across all areas.", targets: ["Complete QI project PDSA cycle 2", "Lead one teaching session for nursing staff each month"], panel: `Dr Grace Wambui (PD), ${supName(signer)}`, by: "u-pd", byName: "Dr Grace Wambui", at: nowIso() };
         r.snapshot = makeSnapshot(ev);
         r.status = "acknowledged";
         r.ack = { comment: "Agreed. Thank you.", at: nowIso() };
@@ -3293,8 +3557,71 @@ function buildDemoData() {
     }
   });
 
+  /* ----- rotation plans: one-month blocks, NICU unless planned otherwise ----- */
+  const rota = [];
+  const fellows = users.filter((u) => u.role === "fellow");
+  fellows.forEach((f) => {
+    const cohort = fellows.filter((x) => x.startDate === f.startDate);
+    const idx = cohort.indexOf(f) + (f.startDate === y1Start ? 3 : 0);
+    const s = new Date(f.startDate);
+    const key = (i) => { const d = new Date(s.getFullYear(), s.getMonth() + i, 1); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; };
+    const blocks = {};
+    // Year 1: one research and one radiology block, staggered between fellows
+    if (!(f.id === "u-f11")) blocks[key(1 + (idx % 9))] = "radiology";
+    blocks[key(1 + ((idx + 4) % 9) + (((idx + 4) % 9) === (idx % 9) ? 1 : 0))] = "research";
+    // Year 2: seven blocks, spread so no two fellows share a specialty block in the same month
+    const y2 = ["mfm", "psurg", "pcardio", "community", "research", "research", "junior"];
+    const slots = [0, 2, 3, 5, 7, 8, 10];
+    y2.forEach((b, k) => {
+      if (f.id === "u-f2" && b === "community") return; // a gap in Faith's plan
+      blocks[key(12 + ((slots[k] + idx) % 12))] = b;
+    });
+    const plan = { id: f.id, fellowId: f.id, viewers: [...f.supervisorIds], blocks, changes: [], seenAt: nowIso(), createdAt: nowIso(), updatedAt: nowIso(), updatedBy: "u-pd" };
+    if (f.id === "u-f1") {
+      // A recent change Brian hasn't seen yet
+      const nowK = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}`;
+      const future = Object.keys(blocks).filter((k) => k > nowK).sort();
+      const a = future[0], b = future.find((k) => blocks[k] !== blocks[a]);
+      if (a && b) {
+        const ba = blocks[a], bb = blocks[b];
+        blocks[a] = bb; blocks[b] = ba;
+        const at = new Date(today.getTime() - 2 * 864e5).toISOString();
+        plan.seenAt = new Date(today.getTime() - 20 * 864e5).toISOString();
+        plan.changes = [{ at, by: "u-pd", byName: "Dr Grace Wambui", month: a, from: ba, to: bb }, { at, by: "u-pd", byName: "Dr Grace Wambui", month: b, from: bb, to: ba }];
+      }
+    }
+    rota.push(plan);
+  });
+
+  /* ----- attendee feedback on a few teaching sessions and presentations ----- */
+  const tfSessions = [], tfResponses = [];
+  const tfQs = ((cur.teachingFeedback || {}).questions || []).slice(0, 8);
+  const tfPool = [
+    ["Good room, the slides were easy to read.", "Yes, set out at the start and met.", "Clear and well paced. The handout was really useful.", "When to escalate and what to check first.", "More sessions like this please."],
+    ["Fine", "Yes", "Very clear", "Practical tips we can use on the ward tomorrow.", ""],
+    ["Busy ward but it worked.", "Met", "Engaging, good use of cases", "The step-by-step approach made it simple.", "Thank you!"],
+    ["Good", "Yes, all three", "Effective; good pace", "Positioning and checking the airway.", "Could we have a practical session next time?"],
+    ["Quiet seminar room, good.", "Clearly stated", "Clear, interactive, plenty of questions", "Recognising the early warning signs.", ""],
+    ["OK, a bit hot", "Yes", "Good, slightly rushed at the end", "The flowchart for the night team.", "Please share the slides."],
+    ["Good", "Yes", "Very good", "Calculating fluids for preterm babies.", ""]
+  ];
+  [["u-f1", 2, 7], ["u-f1", 1, 4], ["u-f3", 1, 5]].forEach(([fid, nth, nResp], k) => {
+    const f = users.find((u) => u.id === fid);
+    const list = entries.filter((e) => e.fellowId === fid && e.type === "teaching").sort((a, b) => (a.data.date < b.data.date ? 1 : -1));
+    const e = list[nth - 1];
+    if (!e) return;
+    const token = fakeToken();
+    tfSessions.push({ id: token, fellowId: fid, viewers: [...f.supervisorIds], entryId: e.id, entryType: "teaching", presenter: f.name, topic: e.data.topic, date: e.data.date, audience: e.data.audience || "", questions: tfQs, open: k !== 1, createdAt: nowIso(), updatedAt: nowIso() });
+    for (let i = 0; i < nResp; i++) {
+      const ans = tfPool[(i + k * 2) % tfPool.length];
+      const a = {};
+      tfQs.forEach((q, qi) => { if (ans[qi]) a[`q${qi + 1}`] = ans[qi]; });
+      tfResponses.push({ id: `tfr-${token.slice(0, 6)}-${i}`, sessionId: token, fellowId: fid, viewers: [...f.supervisorIds], a, createdAt: new Date(new Date(e.data.date).getTime() + (2 + i) * 3600e3).toISOString() });
+    }
+  });
+
   const invites = [];
-  return { users, entries, invites, assessments, msf, msfRaters, msfResponses, msfInvites, msfTokens, projects, reviews, files: [], curriculum: clone(SAMPLE_CURRICULUM) };
+  return { users, entries, invites, assessments, msf, msfRaters, msfResponses, msfInvites, msfTokens, projects, reviews, rota, tfSessions, tfResponses, files: [], curriculum: clone(SAMPLE_CURRICULUM) };
 }
 
 function uniq(a) { return [...new Set(a.filter(Boolean))]; }
@@ -3390,15 +3717,64 @@ function trainingWindow(user, cur, today = new Date()) {
   const total = end - start;
   const elapsed = Math.max(0, Math.min(total, today - start));
   const frac = total > 0 ? elapsed / total : 0;
+  const monthNo = Math.min(months, Math.floor(frac * months) + 1);
   return {
     track, start, end, months,
     frac,
     monthsElapsed: frac * months,
-    monthNo: Math.min(months, Math.floor(frac * months) + 1),
+    monthNo,
+    year: Math.ceil(monthNo / 12),
+    years: Math.ceil(months / 12),
     started: today >= start,
     finished: today >= end
   };
 }
+/* "Year 1 · month 4 of 24", or the start/finish date */
+function trainingLabel(win, startIso) {
+  if (!win.started) return `Starts ${fmtDate(startIso)}`;
+  if (win.finished) return `Finished ${fmtDate(toISO(win.end))}`;
+  return win.years > 1 ? `Year ${win.year} · month ${win.monthNo} of ${win.months}` : `Month ${win.monthNo} of ${win.months}`;
+}
+
+/* ---------- rotation plan (one-month blocks) ---------- */
+const MONTH_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function monthKey(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`; }
+function monthLabel(key, long) {
+  const [y, m] = key.split("-").map(Number);
+  return long ? `${["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][m - 1]} ${y}` : `${MONTH_SHORT[m - 1]} ${y}`;
+}
+function rotaBlock(cur, id) {
+  const r = cur.rota || {};
+  return (r.blocks || []).find((b) => b.id === id) || { id, name: id || "–", short: id || "–" };
+}
+/* Every training month of a fellow with its planned block. */
+function rotaMonths(user, cur, plan, today = new Date()) {
+  const r = cur.rota;
+  if (!r) return [];
+  const win = trainingWindow(user, cur, today);
+  const s = new Date(win.start.getFullYear(), win.start.getMonth(), 1);
+  const nowKey = monthKey(today);
+  const blocks = (plan && plan.blocks) || {};
+  const out = [];
+  for (let i = 0; i < win.months; i++) {
+    const d = new Date(s.getFullYear(), s.getMonth() + i, 1);
+    const key = monthKey(d);
+    const planned = blocks[key] || null;
+    out.push({ i, key, year: Math.floor(i / 12) + 1, block: planned || r.defaultBlock || null, planned: !!planned, past: key < nowKey, current: key === nowKey });
+  }
+  return out;
+}
+
+/* ---------- quarters (for quarterly formative assessments) ---------- */
+function quarterOf(win, iso) {
+  const d = parseISO(iso);
+  if (!d) return null;
+  const m = (d.getFullYear() - win.start.getFullYear()) * 12 + (d.getMonth() - win.start.getMonth());
+  if (m < 0 || m >= win.months) return null;
+  return Math.floor(m / 3);
+}
+function quarterName(win, q) { return win.years > 1 ? `Year ${Math.floor(q / 4) + 1}, quarter ${(q % 4) + 1}` : `Quarter ${q + 1}`; }
+function quarterEnd(win, q) { return addMonths(win.start, (q + 1) * 3); }
 
 /* ---------- requirement list derived from the config ---------- */
 function buildRequirements(cur) {
@@ -3414,11 +3790,15 @@ function buildRequirements(cur) {
   (cur.courses || []).forEach((c) => {
     reqs.push({ id: `course:${c.id}`, group: "courses", label: c.name, kind: "count", entryType: "course", where: { course: c.id }, status: "any", target: { total: 1 }, optional: !c.mandatory, dueMonth: c.dueMonth || null });
   });
+  (cur.exams || []).forEach((x) => {
+    reqs.push({ id: `exam:${x.id}`, group: "exams", label: x.name, kind: "exam", exam: x });
+  });
   (cur.cpdRequirements || []).forEach((r) => {
     reqs.push({ id: `cpdreq:${r.id}`, group: "cpd", label: r.label, kind: "count", entryType: "cpd", where: r.where, status: "any", target: { total: r.min } });
   });
   (cur.assessmentForms || []).forEach((f) => {
-    reqs.push({ id: `assess:${f.id}`, group: "assessments", label: f.fullName || f.name, kind: "assess", formId: f.id, target: f.perYear ? { perYear: f.perYear } : null });
+    if (f.schedule === "quarterly") reqs.push({ id: `assess:${f.id}`, group: "assessments", label: f.fullName || f.name, kind: "quarterly", formId: f.id });
+    else reqs.push({ id: `assess:${f.id}`, group: "assessments", label: f.fullName || f.name, kind: "assess", formId: f.id, target: f.perYear ? { perYear: f.perYear } : null, optional: !!f.optional });
   });
   if (cur.msf && cur.msf.perYear) reqs.push({ id: "msf", group: "assessments", label: "Multi-source feedback rounds (released)", kind: "msf", target: { perYear: cur.msf.perYear } });
   (cur.projects || []).forEach((p) => {
@@ -3429,6 +3809,12 @@ function buildRequirements(cur) {
   (cur.rotations || []).forEach((r) => {
     reqs.push({ id: `rot:${r.id}`, group: "rotations", label: `${r.name} (${r.days} days)`, kind: "days", entryType: "rotation", where: { rotation: r.id }, status: "signed", target: { total: r.days }, optional: !r.mandatory });
   });
+  ((cur.rota && cur.rota.required) || []).forEach((y) => {
+    Object.entries(y.blocks || {}).forEach(([b, n]) => {
+      const blk = rotaBlock(cur, b);
+      reqs.push({ id: `rota:${y.year}:${b}`, group: "rotations", label: `Year ${y.year}: ${blk.name}${n > 1 ? ` (${n} blocks)` : ""}`, kind: "rota", year: y.year, block: b, target: { total: n } });
+    });
+  });
   return reqs;
 }
 const GROUPS = {
@@ -3438,9 +3824,10 @@ const GROUPS = {
   documents: "Documents",
   academic: "Academic presentations",
   courses: "Courses and certification",
+  exams: "Examinations",
   cpd: "Conferences and CME",
   teaching: "Teaching",
-  rotations: "Rotations (signed off)"
+  rotations: "Rotation blocks"
 };
 
 function matchWhere(data, where) {
@@ -3489,6 +3876,62 @@ function daysInRange(from, to) {
 }
 
 function evaluateRequirement(req, entries, win, extra = {}) {
+  if (req.kind === "rota") {
+    const months = extra.rotaMonths || [];
+    const inYear = months.filter((m) => m.year === req.year && m.block === req.block);
+    const target = req.target.total;
+    const count = inYear.filter((m) => m.past).length;
+    const planned = inYear.length;
+    const yearMonths = months.filter((m) => m.year === req.year);
+    const yearStarted = yearMonths.some((m) => m.past || m.current);
+    const yearOver = yearMonths.length > 0 && yearMonths.every((m) => m.past);
+    const pending = Math.max(0, Math.min(planned, target) - count);
+    const when = inYear.filter((m) => !m.past).map((m) => monthLabel(m.key)).slice(0, 3);
+    let rating;
+    if (count >= target) rating = "done";
+    else if (planned < target) rating = yearOver ? "overdue" : "behind";
+    else rating = yearStarted ? "ontrack" : "notdue";
+    const note = count >= target ? "" : planned < target ? `Only ${planned} of ${target} planned` : `Planned: ${when.join(", ")}`;
+    return { req, count, pending, target, expected: null, rating, note };
+  }
+  if (req.kind === "exam") {
+    const list = entries.filter((e) => e.type === "exam" && e.data && e.data.exam === req.exam.id && e.status !== "returned");
+    const passed = list.find((e) => e.data.result === "Pass" && e.status === "signed");
+    const passPending = list.find((e) => e.data.result === "Pass" && e.status !== "signed");
+    const failed = list.filter((e) => e.data.result === "Fail").sort((a, b) => (entryDate(b) > entryDate(a) ? 1 : -1))[0];
+    // Due at the end of the month after the exam month (results), in the exam's training year.
+    const examMonth = ((req.exam.month || 7) - (win.start.getMonth() + 1) + 12) % 12 + 1; // training month of the exam in year 1
+    const dueMonth = (req.exam.year - 1) * 12 + Math.min(12, examMonth + 1);
+    let rating, note = "";
+    if (passed) rating = "done";
+    else if (failed && !passPending) { rating = "overdue"; note = `Not passed (${fmtDate(entryDate(failed))}); resit needed`; }
+    else if (win.monthsElapsed < dueMonth) { rating = "notdue"; note = `Due ${monthLabel(monthKey(addMonths(win.start, (req.exam.year - 1) * 12 + examMonth - 1)), true)}`; }
+    else rating = passPending ? "behind" : "overdue";
+    if (passPending && !passed) note = "Pass logged, awaiting verification";
+    return { req, count: passed ? 1 : 0, pending: passPending && !passed ? 1 : 0, target: 1, expected: null, rating, note, dueMonth };
+  }
+  if (req.kind === "quarterly") {
+    const list = (extra.assessments || []).filter((a) => a.formId === req.formId && ["completed", "closed"].includes(a.status));
+    const pendingList = (extra.assessments || []).filter((a) => a.formId === req.formId && a.status === "requested");
+    const quarters = Math.round(win.months / 3);
+    const covered = new Set(list.map((a) => quarterOf(win, (a.request && a.request.date) || (a.form && a.form.at) || a.createdAt)).filter((q) => q != null));
+    const today = extra.today || new Date();
+    const graceMs = 14 * DAY_MS;
+    const due = [];
+    for (let q = 0; q < quarters; q++) if (today.getTime() > quarterEnd(win, q).getTime() + graceMs) due.push(q);
+    const missing = due.filter((q) => !covered.has(q));
+    const count = covered.size;
+    const current = Math.min(quarters - 1, Math.floor(win.monthsElapsed / 3));
+    let rating;
+    if (count >= quarters) rating = "done";
+    else if (!win.started) rating = "notdue";
+    else if (missing.length) rating = "overdue";
+    else rating = "ontrack";
+    const nextQ = [...Array(quarters).keys()].find((q) => !covered.has(q) && !missing.includes(q));
+    const note = missing.length ? `Missing: ${missing.map((q) => quarterName(win, q)).join("; ")}`
+      : nextQ != null && win.started ? `${quarterName(win, nextQ)} due by ${fmtDate(toISO(new Date(quarterEnd(win, nextQ).getTime() + graceMs)))}` : "";
+    return { req, count, pending: pendingList.length ? 1 : 0, target: quarters, expected: due.length, rating, note, missing, current, covered };
+  }
   if (req.kind === "project") {
     const ms = projectMilestones(req.project, entries, win);
     const count = ms.filter((m) => m.state === "signed").length;
@@ -3518,8 +3961,9 @@ function evaluateRequirement(req, entries, win, extra = {}) {
     const count = list.filter((a) => doneSt.includes(a.status)).length;
     const pending = list.filter((a) => waitSt.includes(a.status)).length;
     const target = totalTarget(req.target, win);
-    const expected = target == null ? null : target * win.frac;
-    return { req, count, pending, target, expected, rating: rate({ count, target, expected: expected || 0, win }) };
+    // MSF is yearly: one round expected by the end of each completed year.
+    const expected = target == null ? null : req.kind === "msf" ? Math.min(target, Math.floor(win.monthsElapsed / 12) * (req.target.perYear || 1)) : target * win.frac;
+    return { req, count, pending, target, expected, rating: rate({ count, target, expected: expected || 0, win, optional: req.optional && target != null }) };
   }
   const relevant = entries.filter((e) => e.type === req.entryType && matchWhere(e.data || {}, req.where));
   const valid = relevant.filter((e) => statusOk(e, req.status));
@@ -3557,9 +4001,10 @@ function attendance(user, entries, cur, win, today = new Date()) {
 }
 
 function cpdYear(entries, cur, year, today = new Date()) {
-  const target = (cur.cpd && cur.cpd.annualPoints) || 50;
+  const target = cur.cpd && cur.cpd.annualPoints ? cur.cpd.annualPoints : null;
   const list = entries.filter((e) => e.type === "cpd" && String(e.data.date || "").startsWith(String(year)));
   const points = list.reduce((s, e) => s + (Number(e.data.points) || 0), 0);
+  if (!target) return { points, target: null, expected: null, rating: "tracked", list };
   const yStart = new Date(year, 0, 1), yEnd = new Date(year + 1, 0, 1);
   const frac = today >= yEnd ? 1 : today <= yStart ? 0 : (today - yStart) / (yEnd - yStart);
   const expected = target * frac;
@@ -3592,7 +4037,9 @@ function evaluateFellow(user, allEntries, cur, today = new Date(), extra = {}) {
     msf: (extra.msf || []).filter((m) => m.fellowId === user.id)
   };
   const win = trainingWindow(user, cur, today);
-  const reqs = buildRequirements(cur).map((r) => evaluateRequirement(r, entries, win, { ...mine, cur }));
+  const plan = (extra.rota || []).find((r) => r.fellowId === user.id) || null;
+  const rotaM = rotaMonths(user, cur, plan, today);
+  const reqs = buildRequirements(cur).map((r) => evaluateRequirement(r, entries, win, { ...mine, cur, rotaMonths: rotaM, today }));
   const groups = Object.keys(GROUPS).map((g) => ({ id: g, label: GROUPS[g], items: reqs.filter((r) => r.req.group === g) })).filter((g) => g.items.length);
   const cov = coverage(entries, cur);
   const covExpected = cov.total * win.frac;
@@ -3610,7 +4057,9 @@ function evaluateFellow(user, allEntries, cur, today = new Date(), extra = {}) {
     total: ratings.length
   };
   const toReflect = mine.assessments.filter((a) => a.status === "completed").length;
-  return { user, entries, win, groups, reqs, cov: { ...cov, expected: covExpected, rating: covRating }, att, cpd, pending, returned, toReflect, summary };
+  const nowBlock = rotaM.find((m) => m.current) || null;
+  const unseenRota = plan ? (plan.changes || []).filter((c) => !plan.seenAt || c.at > plan.seenAt) : [];
+  return { user, entries, win, groups, reqs, cov: { ...cov, expected: covExpected, rating: covRating }, att, cpd, pending, returned, toReflect, summary, plan, rotaMonths: rotaM, nowBlock, unseenRota };
 }
 
 /* ---------- assessments ---------- */
@@ -3749,7 +4198,13 @@ function validateCurriculum(c) {
   });
   if (c.assessmentForms) need(Array.isArray(c.assessmentScale) && c.assessmentScale.length, "assessmentScale: required when assessmentForms are set");
   if (c.msf) need(Array.isArray(c.msf.domains) && Array.isArray(c.msf.scale) && Array.isArray(c.msf.raterRoles), "msf: domains, scale and raterRoles are required");
-  ["procedures", "academicTypes", "courses", "rotations"].forEach((k) => {
+  if (c.rota) {
+    need(Array.isArray(c.rota.blocks) && c.rota.blocks.length, "rota.blocks: needs at least one block with id and name");
+    (c.rota.blocks || []).forEach((b, i) => need(b.id && b.name, `rota.blocks[${i}]: id and name are required`));
+    (c.rota.required || []).forEach((y, i) => Object.keys(y.blocks || {}).forEach((b) => need((c.rota.blocks || []).some((x) => x.id === b), `rota.required[${i}]: unknown block "${b}"`)));
+  }
+  (c.exams || []).forEach((x, i) => need(x.id && x.name && x.year >= 1 && x.month >= 1 && x.month <= 12, `exams[${i}]: id, name, year and month (1-12) are required`));
+  ["procedures", "academicTypes", "courses", "rotations", "exams"].forEach((k) => {
     if (c[k] != null) need(Array.isArray(c[k]), `${k}: must be a list`);
     (c[k] || []).forEach((x, i) => need(x.id && x.name, `${k}[${i}]: id and name are required`));
   });
@@ -3795,7 +4250,7 @@ const FORM_ABBR = { minicex: "CEX", dops: "DOPS", cbd: "CbD", teachobs: "TO", re
 const formAbbr = (id) => FORM_ABBR[id] || String(id).slice(0, 3).toUpperCase();
 const RATING_TONE = { below: "critical", concern: "critical", borderline: "warning", meets: "brand", above: "good", na: "neutral" };
 
-function evalF(u) { return evaluateFellow(u, S.entries, S.cur, new Date(), { assessments: S.assessments, msf: S.msf }); }
+function evalF(u) { return evaluateFellow(u, S.entries, S.cur, new Date(), { assessments: S.assessments, msf: S.msf, rota: S.rota }); }
 function afterForm(hash) { S.route.form = false; history.replaceState(null, "", hash); render(); }
 function msfResponseCount(id) { return S.msfInvites.filter((i) => i.msfId === id && i.responded).length; }
 const INVITE_STATE = {
@@ -3932,7 +4387,7 @@ function viewAssessForm(opts) {
   const rates = mode === "rate" || mode === "spot";
   const context = mode === "rate"
     ? `<div class="card"><div class="card-head"><h2>What was assessed</h2></div><div class="kv">${contextKV(f.context, req)}</div></div>`
-    : `<div class="card card-pad form">${f.context.map((x) => fieldHTML(x, req[x.key])).join("")}</div>`;
+    : `<div class="card card-pad form">${f.context.filter((x) => !x.auto).map((x) => fieldHTML(x, req[x.key])).join("")}${f.context.some((x) => x.auto === "quarter") ? `<div class="hint">The quarter is worked out from the date.</div>` : ""}</div>`;
   let assessor = "";
   if (asksAssessor) {
     const assigned = S.me.supervisorIds || [];
@@ -3945,6 +4400,7 @@ function viewAssessForm(opts) {
   const decline = mode === "rate" && a.status === "requested" ? `<button type="button" class="btn btn-danger" data-act="decline-assess" data-id="${esc(a.id)}">Decline</button>` : "";
   return `<button class="back" data-act="back">‹ Back</button>
   <div class="page-head"><div><h1>${esc(title)}</h1><p>${esc(f.fullName)}${asksAssessor ? ". Do not record patient names, hospital numbers or dates of birth." : ""}</p></div></div>
+  ${f.placeholder && f.placeholderNote ? `<div class="notice warn" style="margin-bottom:12px">${esc(f.placeholderNote)}</div>` : ""}
   <form class="form" data-form="assess" data-mode="${esc(mode)}" data-id="${esc(a ? a.id : "")}" data-form-id="${esc(f.id)}" data-fellow="${esc(fellow ? fellow.id : "")}" novalidate>
     ${context}${assessor}${rates ? ratingsHTML(f, a && a.form) : ""}
     <div class="notice bad hidden" data-form-error></div>
@@ -3958,7 +4414,16 @@ async function submitAssess(form) {
   const fd = new FormData(form);
   const errors = [], phi = [];
   let request = null;
-  if (mode !== "rate") { const c = collectFields(f.context, fd); request = c.data; errors.push(...c.errors); phi.push(...c.phi); }
+  if (mode !== "rate") {
+    const c = collectFields(f.context.filter((x) => !x.auto), fd); request = c.data; errors.push(...c.errors); phi.push(...c.phi);
+    if (f.context.some((x) => x.auto === "quarter")) {
+      const who = mode === "spot" ? userById(form.dataset.fellow) : S.me;
+      const win = trainingWindow(who, S.cur);
+      const q = request.date ? quarterOf(win, request.date) : null;
+      if (request.date && q == null) errors.push("That date isn't within the fellow's training");
+      else if (q != null) request.period = quarterName(win, q);
+    }
+  }
   let assessorId = null;
   if (mode === "request" || mode === "edit") { assessorId = String(fd.get("__assessor") || ""); if (!assessorId) errors.push("Choose an assessor"); }
   let formData = null;
@@ -4331,7 +4796,8 @@ function viewMore() {
     <div class="row-side">${badge ? `<span class="badge">${badge}</span>` : `<span class="muted">›</span>`}</div></li>`;
   return `<div class="page-head"><div><h1>More</h1></div></div>
     <div class="card"><ul class="list">
-      ${item("#/cpd", "award", "CPD diary", `${fmtNum(ev.cpd.points)} of ${ev.cpd.target} points this year`, 0, "cpd")}
+      ${S.cur.rota ? item("#/rotations", "cal", "Rotations", ev.nowBlock ? `This month: ${rotaBlock(S.cur, ev.nowBlock.block).name}` : "Your block plan", unseenChanges(ev.plan).length ? 1 : 0) : ""}
+      ${item("#/cpd", "award", "CPD diary", ev.cpd.target ? `${fmtNum(ev.cpd.points)} of ${ev.cpd.target} points this year` : `${fmtNum(ev.cpd.points)} points logged this year`, 0, "cpd")}
       ${item("#/curriculum", "map", "Curriculum coverage", `${ev.cov.covered} of ${ev.cov.total} topic areas covered`, 0, "procedures")}
       ${item("#/projects", "flask", "Research and QI", proj.map((r) => `${r.count}/${r.target} milestones`).join(" · ") || "Projects", 0, "projects")}
       ${item("#/documents", "file", "Documents", docIssues ? `${docIssues} required ${docIssues === 1 ? "document needs" : "documents need"} attention` : "All required documents in date", docIssues, "documents")}
@@ -4604,6 +5070,7 @@ function viewReview(id) {
   ].join("");
   return `<button class="back" data-act="back">‹ Back</button>
     <div class="page-head"><div><h1>${esc(r.title)}</h1><p>${esc(fellow.name)} · started ${esc(fmtDate((r.createdAt || "").slice(0, 10)))}</p></div>${tonePill(REVIEW_STATUS, r.status)}</div>
+    ${(S.cur.reviews || {}).placeholderNote ? `<div class="notice warn no-print" style="margin-bottom:12px">${esc(S.cur.reviews.placeholderNote)}</div>` : ""}
     <div class="stack">${parts.join("")}</div>
     <div style="margin-top:16px">${progress}</div>
     ${actions.trim() ? `<div class="btn-row no-print" style="margin-top:14px">${actions}</div>` : ""}`;
@@ -4748,7 +5215,15 @@ function flagsFor(f, ev) {
     if (!r && due.date <= todayISO()) add("warning", `${p.name} due ${fmtDate(due.date)}, not started`, `${base}/reviews`);
     else if (r && r.status === "open" && daysSince(r.createdAt) > 30) add("warning", `${p.name} open for ${Math.floor(daysSince(r.createdAt))} days`, `#/review/${r.id}`);
   });
-  if (["behind", "wellbehind"].includes(ev.cpd.rating)) add("warning", `CPD ${fmtNum(ev.cpd.points)} of ${ev.cpd.target} points this year`, `${base}/cpd`);
+  if (ev.cpd.target && ["behind", "wellbehind"].includes(ev.cpd.rating)) add("warning", `CPD ${fmtNum(ev.cpd.points)} of ${ev.cpd.target} points this year`, `${base}/cpd`);
+  ev.reqs.filter((r) => r.req.kind === "exam" && r.rating === "overdue").forEach((r) => add("critical", r.note ? `${r.req.label}: ${r.note.charAt(0).toLowerCase()}${r.note.slice(1)}` : `${r.req.label}: no pass recorded`, `${base}/log`));
+  ev.reqs.filter((r) => r.req.kind === "quarterly" && r.missing && r.missing.length).forEach((r) => add("critical", `${r.req.label} missing: ${r.missing.map((q) => quarterName(ev.win, q)).join("; ")}`, `${base}/assess`));
+  if (S.cur.rota && ev.rotaMonths.length && ev.win.started && !ev.win.finished) {
+    const gaps = rotaGaps(ev.rotaMonths, ev.win.year);
+    if (gaps.length) add("warning", `Year ${ev.win.year} blocks not planned: ${gaps.map((g) => rotaBlock(S.cur, g.b).name + (g.n - g.have > 1 ? ` (×${g.n - g.have})` : "")).join(", ")}`, "#/rota");
+    const missed = ev.reqs.filter((r) => r.req.kind === "rota" && r.rating === "overdue");
+    missed.forEach((r) => add("critical", `${r.req.label} not done in that year`, `${base}/rotations`));
+  }
   return out;
 }
 const SEV = { critical: ["critical", "✕"], warning: ["warning", "!"] };
@@ -4777,7 +5252,7 @@ function cohortCell(col, ev) {
   } else if (col.kind === "cov") {
     rating = ev.cov.rating; sub = `${ev.cov.covered}/${ev.cov.total}`; title = `${ev.cov.covered} of ${ev.cov.total} topic areas covered`;
   } else if (col.kind === "cpd") {
-    rating = ev.cpd.rating; sub = fmtNum(ev.cpd.points); title = `${fmtNum(ev.cpd.points)} of ${ev.cpd.target} CPD points this year`;
+    rating = ev.cpd.rating; sub = fmtNum(ev.cpd.points); title = ev.cpd.target ? `${fmtNum(ev.cpd.points)} of ${ev.cpd.target} CPD points this year` : `${fmtNum(ev.cpd.points)} CPD points logged this year`;
   } else {
     const grp = ev.groups.find((x) => x.id === (col.id === "cpdreq" ? "cpd" : col.id));
     if (!grp) return `<td class="cc"><span class="muted">–</span></td>`;
@@ -4802,7 +5277,7 @@ function fellowAreaTiles(ev) {
     return tile(id, a.rating, a.total ? `${a.ok}/${a.total}` : "–", a.total ? `${a.ok} of ${a.total} items on track` : RATING[a.rating].label);
   };
   return fromGroup("procedures") + fromGroup("assessments") + fromGroup("academic")
-    + tile("cpd", ev.cpd.rating, fmtNum(ev.cpd.points), `${fmtNum(ev.cpd.points)} of ${ev.cpd.target} points this year`)
+    + tile("cpd", ev.cpd.rating, fmtNum(ev.cpd.points), ev.cpd.target ? `${fmtNum(ev.cpd.points)} of ${ev.cpd.target} points this year` : `${fmtNum(ev.cpd.points)} points logged this year (no target)`)
     + fromGroup("projects") + fromGroup("documents");
 }
 const TONE_OF = { wellbehind: "critical", overdue: "critical", behind: "warning", ontrack: "good", done: "good" };
@@ -4812,7 +5287,8 @@ function fellowCard({ f, ev, flags }) {
   const tone = TONE_OF[overall] || "neutral";
   const sorted = flags.slice().sort((a, b) => (a.sev === "critical" ? 0 : 1) - (b.sev === "critical" ? 0 : 1));
   const shown = sorted.slice(0, 3);
-  const sub = [ev.win.started ? `Month ${ev.win.monthNo} of ${ev.win.months}` : `Starts ${fmtDate(f.startDate)}`, `attendance ${ev.att.pct == null ? "–" : Math.round(ev.att.pct) + "%"}`, ev.pending ? `${ev.pending} awaiting sign-off` : ""].filter(Boolean).join(" · ");
+  const away = ev.nowBlock && S.cur.rota && ev.nowBlock.block !== S.cur.rota.defaultBlock ? rotaBlock(S.cur, ev.nowBlock.block).name : "";
+  const sub = [trainingLabel(ev.win, f.startDate), away ? `on ${away}` : "", `attendance ${ev.att.pct == null ? "–" : Math.round(ev.att.pct) + "%"}`, ev.pending ? `${ev.pending} awaiting sign-off` : ""].filter(Boolean).join(" · ");
   return `<article class="fcard t-${tone}" data-act="nav" data-to="#/fellow/${esc(f.id)}" role="button" tabindex="0" aria-label="${esc(f.name)}: ${esc(r.label)}, ${flags.length} flag${flags.length === 1 ? "" : "s"}">
     <div class="fcard-top"><div><h2>${esc(f.name)}</h2><div class="sub">${esc(sub)}</div></div><span class="tone-pill t-${tone}">${r.icon} ${esc(r.label)} · ${flags.length} flag${flags.length === 1 ? "" : "s"}</span></div>
     <div class="ftiles">${fellowAreaTiles(ev)}</div>
@@ -4835,7 +5311,11 @@ function viewCohort(list, { pd }) {
       <p>${serious} serious flag${serious === 1 ? "" : "s"} · ${allFlags.length - serious} other${allFlags.length - serious === 1 ? "" : "s"} · <a href="#" data-act="nav" data-to="#/queue">${pendingAll} awaiting sign-off</a></p></div>
     <div class="btn-row">${list.length ? toggle : ""}${pd ? `<button class="btn btn-sm btn-primary" data-act="nav" data-to="#/report">Monthly report</button>` : ""}</div></div>`;
   if (view === "cards" || !list.length) {
-    return `${pageHead}${list.length ? `${legendPills}<div class="fcards">${rows.map(fellowCard).join("")}</div>` : `<div class="card"><div class="empty">No fellows yet.</div></div>`}`;
+    const years = [...new Set(rows.map((r) => (r.ev.win.started ? r.ev.win.year : 0)))].sort();
+    const grouped = years.length > 1
+      ? years.map((y) => { const rs = rows.filter((r) => (r.ev.win.started ? r.ev.win.year : 0) === y); return `<div class="section-head"><h2>${y ? `Year ${y}` : "Not started"}</h2><span class="muted small">${rs.length} fellow${rs.length === 1 ? "" : "s"}</span></div><div class="fcards">${rs.map(fellowCard).join("")}</div>`; }).join("")
+      : `<div class="fcards">${rows.map(fellowCard).join("")}</div>`;
+    return `${pageHead}${list.length ? `${legendPills}${grouped}` : `<div class="card"><div class="empty">No fellows yet.</div></div>`}`;
   }
   const head = `<tr><th class="sticky">Fellow</th><th>Overall</th><th>Flags</th><th>Month</th>${cols.map((c) => `<th title="${esc(c.title)}"${c.area ? ` class="area-th" style="--area:${AREA[c.area].colour}"` : ""}>${esc(c.short)}</th>`).join("")}</tr>`;
   const body = rows.map(({ f, ev, flags }) => {
@@ -5014,13 +5494,442 @@ const P2_ACTIONS = {
 };
 
 /* =====================================================================
+   ROTATIONS: the programme director's month-by-month plan of one-month
+   blocks. Unplanned months count as the default block (NICU). Every change
+   is logged and shown to the fellow until they acknowledge it.
+   ===================================================================== */
+function rotaPlan(fid) { return S.rota.find((r) => r.fellowId === fid) || null; }
+function rotaCfg() { return S.cur.rota || { blocks: [], required: [] }; }
+function ayStartFor(d) {
+  const m = ((S.cur.programme || {}).yearStartMonth || 9) - 1;
+  return new Date(d.getMonth() >= m ? d.getFullYear() : d.getFullYear() - 1, m, 1);
+}
+function ayLabel(start) { return `${start.getFullYear()}–${String((start.getFullYear() + 1) % 100).padStart(2, "0")}`; }
+/* Academic years that any active fellow is training in. */
+function academicYears(list) {
+  const set = new Map();
+  list.forEach((f) => {
+    rotaMonths(f, S.cur, null).forEach((m) => {
+      const [y, mo] = m.key.split("-").map(Number);
+      const s = ayStartFor(new Date(y, mo - 1, 1));
+      set.set(s.getTime(), s);
+    });
+  });
+  return [...set.values()].sort((a, b) => a - b);
+}
+function monthsOfAY(start) { return [...Array(12).keys()].map((i) => monthKey(new Date(start.getFullYear(), start.getMonth() + i, 1))); }
+/* Required blocks still unplanned in one training year. */
+function rotaGaps(months, year) {
+  const req = (rotaCfg().required || []).find((r) => r.year === year);
+  if (!req) return [];
+  const inYear = months.filter((m) => m.year === year);
+  return Object.entries(req.blocks || {}).map(([b, n]) => ({ b, n, have: inYear.filter((m) => m.block === b).length })).filter((x) => x.have < x.n);
+}
+function unseenChanges(plan) {
+  if (!plan) return [];
+  return (plan.changes || []).filter((c) => !plan.seenAt || c.at > plan.seenAt);
+}
+/* One line per changed month: "March 2027: Paediatric cardiology (was Paediatric surgery)". */
+function changeLines(changes) {
+  const byMonth = new Map();
+  changes.slice().sort((a, b) => (a.at < b.at ? -1 : 1)).forEach((c) => {
+    const prev = byMonth.get(c.month);
+    byMonth.set(c.month, { month: c.month, from: prev ? prev.from : c.from, to: c.to, at: c.at });
+  });
+  return [...byMonth.values()].filter((c) => c.from !== c.to).sort((a, b) => (a.month < b.month ? -1 : 1))
+    .map((c) => `${monthLabel(c.month, true)}: ${rotaBlock(S.cur, c.to).name} (was ${rotaBlock(S.cur, c.from).name})`);
+}
+function nextAway(months) {
+  const def = rotaCfg().defaultBlock;
+  return months.find((m) => !m.past && !m.current && m.block && m.block !== def) || null;
+}
+
+/* ---------- fellow home pieces ---------- */
+function rotaNotice(ev, self) {
+  if (!self || !ev.plan) return "";
+  const lines = changeLines(unseenChanges(ev.plan));
+  if (!lines.length) return "";
+  return `<div class="notice rota-notice" style="margin-bottom:12px"><b>Your rotation plan has changed.</b>
+    <ul>${lines.slice(0, 4).map((l) => `<li>${esc(l)}</li>`).join("")}${lines.length > 4 ? `<li>${lines.length - 4} more</li>` : ""}</ul>
+    <div class="btn-row"><button class="btn btn-sm btn-primary" data-act="rota-seen">Got it</button><button class="btn btn-sm" data-act="nav" data-to="#/rotations">See my plan</button></div></div>`;
+}
+function rotaTile(u, ev, self) {
+  if (!S.cur.rota || !ev.rotaMonths.length) return "";
+  const now = ev.nowBlock;
+  const nxt = nextAway(ev.rotaMonths);
+  const to = self ? "#/rotations" : `#/fellow/${u.id}/rotations`;
+  return `<div class="tile clickable tile-wide" role="button" tabindex="0" data-act="nav" data-to="${esc(to)}">
+    <div class="label">This month ›</div>
+    <div class="value">${now ? esc(rotaBlock(S.cur, now.block).name) : ev.win.started ? "Finished" : "Not started"}</div>
+    <div class="foot muted">${nxt ? `Next: ${esc(rotaBlock(S.cur, nxt.block).name)}, ${esc(monthLabel(nxt.key, true))}` : "No other blocks planned"}</div></div>`;
+}
+
+/* ---------- fellow's own plan ---------- */
+function viewMyRota(u, self) {
+  const ev = evalF(u);
+  const months = ev.rotaMonths;
+  const changedAt = {};
+  ((ev.plan && ev.plan.changes) || []).forEach((c) => { if (!changedAt[c.month] || c.at > changedAt[c.month]) changedAt[c.month] = c.at; });
+  const unseen = new Set(unseenChanges(ev.plan).map((c) => c.month));
+  const def = rotaCfg().defaultBlock;
+  const years = [...new Set(months.map((m) => m.year))];
+  const cards = years.map((y) => {
+    const ms = months.filter((m) => m.year === y);
+    const req = (rotaCfg().required || []).find((r) => r.year === y);
+    const reqLine = req ? Object.entries(req.blocks).map(([b, n]) => {
+      const have = ms.filter((m) => m.block === b).length;
+      const done = ms.filter((m) => m.block === b && m.past).length;
+      const tone = done >= n ? "good" : have >= n ? "neutral" : "warning";
+      return `<span class="tone-pill t-${tone}">${tone === "good" ? "✓" : tone === "warning" ? "!" : "·"} ${esc(rotaBlock(S.cur, b).name)}${n > 1 ? ` ×${n}` : ""}${have < n ? ` (${have} planned)` : ""}</span>`;
+    }).join("") : "";
+    const rows = ms.map((m) => {
+      const blk = rotaBlock(S.cur, m.block);
+      const away = m.block && m.block !== def;
+      const tags = [m.current ? `<span class="tone-pill t-good">Now</span>` : "", unseen.has(m.key) ? `<span class="tone-pill t-warning">Changed</span>` : changedAt[m.key] ? `<span class="muted small">Changed ${esc(fmtDate(changedAt[m.key].slice(0, 10)))}</span>` : ""].join("");
+      return `<li class="rota-row ${m.current ? "now" : ""} ${m.past ? "past" : ""}"><span class="rota-month">${esc(monthLabel(m.key))}</span><span class="rota-block ${away ? "away" : ""}">${esc(blk.name)}</span><span class="rota-tags">${tags}</span></li>`;
+    }).join("");
+    const first = ms[0], last = ms[ms.length - 1];
+    return `<div class="card"><div class="card-head"><h2>Year ${y}</h2><span class="muted">${esc(monthLabel(first.key))} to ${esc(monthLabel(last.key))}</span></div>
+      ${reqLine ? `<div class="rota-req">${reqLine}</div>` : ""}<ul class="list rota-list">${rows}</ul></div>`;
+  }).join("");
+  const head = self ? `<div class="page-head"><div><h1>Rotations</h1><p>One-month blocks planned by the programme director. Months not otherwise planned are ${esc(rotaBlock(S.cur, def).name)}.</p></div></div>`
+    : `<div class="page-head"><div><h2>Rotation plan</h2><p class="muted small">${S.me.role === "pd" ? `Change blocks on the <a href="#" data-act="nav" data-to="#/rota">Rotations</a> page.` : "Planned by the programme director."}</p></div></div>`;
+  return `${head}${rotaNotice(ev, self)}<div class="grid-tiles three">${rotaTile(u, ev, false).replace('data-act="nav"', 'data-x="none"').replace("This month ›", "This month")}</div><div class="stack">${cards || `<div class="card"><div class="empty">No training months yet.</div></div>`}</div>`;
+}
+
+/* ---------- programme director / supervisor grid ---------- */
+function viewRota() {
+  const pd = S.me.role === "pd";
+  const list = fellows().filter((f) => f.active !== false && (pd || (f.supervisorIds || []).includes(S.me.id)));
+  const ays = academicYears(list);
+  const nowAY = ayStartFor(new Date());
+  if (!S.ui.rotaAY) S.ui.rotaAY = nowAY.getTime();
+  const ay = ays.find((a) => a.getTime() === S.ui.rotaAY) || ays.find((a) => a.getTime() === nowAY.getTime()) || ays[0];
+  const head = `<div class="page-head"><div><div class="eyebrow">Rotations</div><h1>${ay ? `Block plan ${ayLabel(ay)}` : "Block plan"}</h1>
+    <p>${pd ? "Tap a month to change a fellow's block. Fellows see every change on their home page until they acknowledge it." : "Planned by the programme director."} Unplanned months are ${esc(rotaBlock(S.cur, rotaCfg().defaultBlock).name)}.</p></div></div>`;
+  if (!list.length || !ay) return `${head}<div class="card"><div class="empty">No fellows yet.</div></div>`;
+  const chips = `<div class="chips">${ays.map((a) => `<button class="chip ${a.getTime() === ay.getTime() ? "on" : ""}" data-act="rota-ay" data-ay="${a.getTime()}">${ayLabel(a)}</button>`).join("")}</div>`;
+  const keys = monthsOfAY(ay);
+  const nowKey = monthKey(new Date());
+  const def = rotaCfg().defaultBlock;
+  const rows = list.map((f) => {
+    const plan = rotaPlan(f.id);
+    const months = rotaMonths(f, S.cur, plan);
+    const byKey = Object.fromEntries(months.map((m) => [m.key, m]));
+    const inAY = keys.map((k) => byKey[k]).filter(Boolean);
+    if (!inAY.length) return null;
+    const year = inAY[0].year;
+    const gaps = rotaGaps(months, year);
+    const unseen = new Set(unseenChanges(plan).map((c) => c.month));
+    return { f, year, gaps, cells: keys.map((k) => ({ k, m: byKey[k], unseen: unseen.has(k) })) };
+  }).filter(Boolean).sort((a, b) => a.year - b.year || a.f.name.localeCompare(b.f.name));
+  const years = [...new Set(rows.map((r) => r.year))];
+  const cell = (r, c) => {
+    if (!c.m) return `<td class="rc-out" aria-label="Not in training"></td>`;
+    const blk = rotaBlock(S.cur, c.m.block);
+    const away = c.m.block && c.m.block !== def;
+    const cls = `rc ${away ? "away" : ""} ${c.k === nowKey ? "now" : ""} ${c.unseen ? "chg" : ""}`;
+    const label = `${r.f.name}, ${monthLabel(c.k, true)}: ${blk.name}${c.unseen ? " (changed, not yet seen by the fellow)" : ""}`;
+    return `<td class="${c.k === nowKey ? "col-now" : ""}">${pd ? `<button class="${cls}" data-act="rota-cell" data-fellow="${esc(r.f.id)}" data-month="${c.k}" title="${esc(label)}" aria-label="${esc(label)}">${esc(blk.short || blk.name)}</button>` : `<span class="${cls}" title="${esc(label)}">${esc(blk.short || blk.name)}</span>`}</td>`;
+  };
+  const body = years.map((y) => {
+    const rs = rows.filter((r) => r.year === y);
+    return `<tr class="rota-grp"><th class="sticky" colspan="1">Year ${y} · ${rs.length} fellow${rs.length === 1 ? "" : "s"}</th><td colspan="12"></td></tr>` + rs.map((r) => `<tr>
+      <th class="sticky rota-name" scope="row"><a href="#" data-act="nav" data-to="#/fellow/${esc(r.f.id)}/rotations">${esc(r.f.name.replace(/^Dr /, ""))}</a>
+        <span class="rota-status ${r.gaps.length ? "s-warning" : "s-good"}">${r.gaps.length ? `! Not planned: ${esc(r.gaps.map((g) => rotaBlock(S.cur, g.b).short + (g.n - g.have > 1 ? ` ×${g.n - g.have}` : "")).join(", "))}` : "✓ All blocks planned"}</span></th>
+      ${r.cells.map((c) => cell(r, c)).join("")}</tr>`).join("");
+  }).join("");
+  const thead = `<tr><th class="sticky">Fellow</th>${keys.map((k) => { const [y, m] = k.split("-").map(Number); return `<th class="${k === nowKey ? "col-now" : ""}">${MONTH_SHORT[m - 1]}${m === 1 || k === keys[0] ? `<span class="yr">${y}</span>` : ""}</th>`; }).join("")}</tr>`;
+  // Who is away from NICU this month
+  const away = rows.map((r) => ({ r, c: r.cells.find((c) => c.k === nowKey) })).filter((x) => x.c && x.c.m && x.c.m.block !== def);
+  const nowCard = keys.includes(nowKey) ? `<div class="card card-pad" style="margin-top:14px"><h2>This month</h2><p class="muted small" style="margin:4px 0 8px">${esc(monthLabel(nowKey, true))}: ${rows.length - away.length} in ${esc(rotaBlock(S.cur, def).name)}${away.length ? `, ${away.length} on other blocks` : ""}.</p>
+    ${away.length ? `<ul class="flag-list">${away.map((x) => `<li><a href="#" data-act="nav" data-to="#/fellow/${esc(x.r.f.id)}/rotations"><span class="tone-pill">${esc(rotaBlock(S.cur, x.c.m.block).name)}</span><span>${esc(x.r.f.name)}</span></a></li>`).join("")}</ul>` : ""}</div>` : "";
+  const legend = `<p class="tile-key">Dark cells are blocks away from ${esc(rotaBlock(S.cur, def).name)}. A dot marks a change the fellow hasn't seen yet.</p>`;
+  return `${head}${chips}<div class="card"><div class="table-wrap"><table class="tbl rota">${`<thead>${thead}</thead>`}<tbody>${body}</tbody></table></div></div>${legend}${nowCard}`;
+}
+
+function openRotaCell(fid, key) {
+  const f = userById(fid);
+  const plan = rotaPlan(fid);
+  const m = rotaMonths(f, S.cur, plan).find((x) => x.key === key);
+  if (!f || !m) return;
+  const gaps = rotaGaps(rotaMonths(f, S.cur, plan), m.year).map((g) => g.b);
+  S.sheet = `<h2>${esc(f.name)}</h2><p class="muted" style="margin:-8px 0 14px">${esc(monthLabel(key, true))} · Year ${m.year}</p>
+    <div class="type-grid">${(rotaCfg().blocks || []).map((b) => `<button class="type-btn ${b.id === m.block ? "on" : ""}" data-act="rota-set" data-fellow="${esc(fid)}" data-month="${key}" data-block="${esc(b.id)}" aria-pressed="${b.id === m.block}"><span>${esc(b.name)}${gaps.includes(b.id) ? `<span class="muted small" style="display:block;font-weight:500">Still needed in year ${m.year}</span>` : ""}</span></button>`).join("")}</div>
+    <p class="muted small" style="margin:14px 0">${esc(f.name.replace(/^Dr /, ""))} will see the change on their home page.</p>
+    <div class="btn-row" style="justify-content:flex-end"><button class="btn" data-act="close-sheet-btn">Cancel</button></div>`;
+  renderSheet();
+}
+
+/* ---------- quarterly formative assessments due (supervisor queue) ---------- */
+function formativeDue(list) {
+  const forms = (S.cur.assessmentForms || []).filter((f) => f.schedule === "quarterly");
+  const out = [];
+  forms.forEach((form) => {
+    list.forEach((f) => {
+      const ev = evalF(f);
+      const it = ev.reqs.find((r) => r.req.kind === "quarterly" && r.req.formId === form.id);
+      if (!it || !ev.win.started || ev.win.finished) return;
+      const qNow = Math.min(it.target - 1, Math.floor(ev.win.monthsElapsed / 3));
+      const open = [...Array(qNow + 1).keys()].find((q) => !it.covered.has(q) && !it.missing.includes(q));
+      if (it.missing.length || open != null) out.push({ f, form, it, qNow: open != null ? open : qNow, ev });
+    });
+  });
+  return out;
+}
+function formativeCard() {
+  const mine = fellows().filter((f) => f.active !== false && (f.supervisorIds || []).includes(S.me.id));
+  const due = formativeDue(mine);
+  if (!due.length) return "";
+  return `<div class="card"><div class="card-head"><h2>Quarterly formative assessments due</h2><span class="muted">${due.length}</span></div><ul class="list">${due.map((d) => {
+    const late = d.it.missing.length;
+    const label = late ? `Missing: ${d.it.missing.map((q) => quarterName(d.ev.win, q)).join("; ")}` : `${quarterName(d.ev.win, d.qNow)}, due by ${fmtDate(toISO(new Date(quarterEnd(d.ev.win, d.qNow).getTime() + 14 * 864e5)))}`;
+    return `<li class="row" data-act="nav" data-to="#/fellow/${esc(d.f.id)}/assess/new/${esc(d.form.id)}"><div class="type-ic"${areaStyle("assessments")} aria-hidden="true">QF</div>
+      <div class="row-main"><div class="row-title">${esc(d.f.name)}</div><div class="row-sub">${esc(label)}</div></div>
+      <div class="row-side">${late ? statusChip("overdue") : `<span class="pill p-pending">Due</span>`}</div></li>`;
+  }).join("")}</ul></div>`;
+}
+
+/* ---------- actions ---------- */
+const ROTA_ACTIONS = {
+  "rota-ay"(el) { S.ui.rotaAY = Number(el.dataset.ay); render(); },
+  "rota-cell"(el) { openRotaCell(el.dataset.fellow, el.dataset.month); },
+  async "rota-set"(el) {
+    const fid = el.dataset.fellow, key = el.dataset.month, block = el.dataset.block;
+    const f = userById(fid);
+    const plan = rotaPlan(fid);
+    const m = rotaMonths(f, S.cur, plan).find((x) => x.key === key);
+    if (!m || m.block === block) { closeSheet(); return; }
+    const blocks = { ...((plan && plan.blocks) || {}), [key]: block };
+    const change = { at: nowIso(), by: S.me.id, byName: S.me.name, month: key, from: m.block, to: block };
+    const changes = [...((plan && plan.changes) || []), change].slice(-60);
+    try {
+      await S.store.setDoc("rota", fid, { fellowId: fid, viewers: [...(f.supervisorIds || [])], blocks, changes, updatedBy: S.me.id });
+      closeSheet();
+      toast(`${monthLabel(key)}: ${rotaBlock(S.cur, block).name}. ${f.name.replace(/^Dr /, "")} will be notified.`);
+    } catch (e) { toast(e.message || "Couldn't save the change"); }
+  },
+  async "rota-seen"() {
+    try { await S.store.setDoc("rota", S.me.id, { seenAt: nowIso() }); toast("Thanks. Your plan is up to date."); } catch (e) { toast(e.message || "Couldn't save"); }
+  }
+};
+
+/* =====================================================================
+   TEACHING FEEDBACK: anonymous attendee evaluation of a teaching session
+   or presentation, collected with a QR code (same format as Outcome1's,
+   without any college branding). Attendees don't sign in.
+   ===================================================================== */
+const TF_DEFAULT = {
+  formTitle: "Evaluation form for teaching and presentations",
+  guide: "Please take the time to give constructive feedback. It helps the presenter and the teaching organisation improve future events. Your answers are anonymous.",
+  questions: [
+    "Session setting, facilities etc",
+    "Were the objectives of the session identified and were these met?",
+    "Was the delivery effective and clear? If handouts were used, were these useful?",
+    "What aspects of the session were useful i.e. were there learning and change of practice points?",
+    "Any other comments?"
+  ]
+};
+const TF_MAX = 3000;
+const QR_LIB = "https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js";
+function tfCfg() { return { ...TF_DEFAULT, ...(S.cur.teachingFeedback || {}) }; }
+function tfEnabled(e) {
+  const et = entryType(S.cur, e.type);
+  // Curricula saved before this feature have no "feedback" settings: use the defaults.
+  if (!S.cur.entryTypes.some((t) => "feedback" in t)) return e.type === "teaching" || (e.type === "academic" && (e.data || {}).role === "Presented");
+  if (!et.feedback) return false;
+  return et.feedback === true || matchWhere(e.data || {}, et.feedback.when || {});
+}
+function tfSessionFor(entryId) { return S.tfSessions.find((s) => s.entryId === entryId) || null; }
+function tfResponsesFor(token) { return S.tfResponses.filter((r) => r.sessionId === token); }
+function tfLink(token) { return `${location.origin}${location.pathname}${location.search}#/feedback/${token}`; }
+
+/* The QR library is loaded only when a code is shown; without it the link still works. */
+let qrLoading = null;
+function loadQr() {
+  if (window.qrcode) return Promise.resolve(window.qrcode);
+  if (!qrLoading) {
+    qrLoading = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = QR_LIB; s.async = true; s.crossOrigin = "anonymous";
+      s.onload = () => (window.qrcode ? resolve(window.qrcode) : reject(new Error("QR library missing")));
+      s.onerror = () => { qrLoading = null; reject(new Error("offline")); };
+      document.head.appendChild(s);
+    });
+  }
+  return qrLoading;
+}
+function fillQrCodes() {
+  const boxes = $$("[data-qr]:not([data-qr-done])");
+  if (!boxes.length) return;
+  loadQr().then((lib) => {
+    boxes.forEach((b) => {
+      try {
+        const qr = lib(0, "M"); qr.addData(b.dataset.qr); qr.make();
+        b.innerHTML = qr.createSvgTag({ cellSize: 4, margin: 2, scalable: true, alt: "QR code for the feedback form" });
+        b.dataset.qrDone = "1";
+      } catch (e) { b.innerHTML = `<p class="muted small">Couldn't draw the QR code. Share the link instead.</p>`; }
+    });
+  }).catch(() => boxes.forEach((b) => { b.innerHTML = `<p class="muted small">The QR code needs an internet connection. You can still share the link.</p>`; }));
+}
+
+/* ---------- on the logbook entry ---------- */
+function tfCardHTML(e) {
+  if (!tfEnabled(e)) return "";
+  const owner = e.fellowId === S.me.id;
+  const s = tfSessionFor(e.id);
+  if (!s) {
+    if (!owner) return "";
+    return `<div class="card card-pad tf-card"${areaStyle("academic")}><h2>Attendee feedback</h2>
+      <p class="muted small" style="margin:6px 0 12px">Collect anonymous feedback from the people you taught. They scan a QR code and answer ${tfCfg().questions.length} short questions on their phone, with no sign-in.</p>
+      <button class="btn btn-primary" data-act="tf-create" data-entry="${esc(e.id)}">Collect feedback with a QR code</button></div>`;
+  }
+  const n = tfResponsesFor(s.id).length;
+  const link = tfLink(s.id);
+  const open = s.open !== false;
+  const demoBtn = S.store.mode === "demo" && open && owner ? `<button class="btn btn-sm btn-ghost" data-act="tf-demo-open" data-token="${esc(s.id)}">Open the form as an attendee (demo)</button>` : "";
+  return `<div class="card tf-card"${areaStyle("academic")}><div class="card-head"><h2>Attendee feedback</h2><span class="tone-pill ${open ? "t-good" : ""}">${open ? "Collecting" : "Closed"}</span></div>
+    <div class="tf-body">
+      ${owner && open ? `<div class="tf-qr" data-qr="${esc(link)}" aria-label="QR code for the feedback form"><p class="muted small">Loading QR code…</p></div>` : ""}
+      <div class="tf-side">
+        <div class="tf-count"><span class="num">${n}</span> response${n === 1 ? "" : "s"}</div>
+        ${owner && open ? `<p class="muted small" style="margin:4px 0 10px">Show the code on your last slide, or send the link. Each person answers once from their phone.</p>
+          <div class="tf-link"><input readonly value="${esc(link)}" aria-label="Feedback link" onclick="this.select()"><button class="btn btn-sm" data-act="tf-copy" data-token="${esc(s.id)}">Copy link</button></div>` : ""}
+        <div class="btn-row" style="margin-top:10px">${n ? `<button class="btn btn-sm btn-primary" data-act="nav" data-to="#/tfresults/${esc(s.id)}">View responses</button>` : ""}${owner ? `<button class="btn btn-sm" data-act="tf-toggle" data-token="${esc(s.id)}">${open ? "Stop collecting" : "Reopen"}</button>` : ""}${demoBtn}</div>
+      </div>
+    </div></div>`;
+}
+function tfCountLabel(e) {
+  if (!S.tfSessions || !tfEnabled(e)) return "";
+  const s = tfSessionFor(e.id);
+  if (!s) return "";
+  const n = tfResponsesFor(s.id).length;
+  return `${n} feedback`;
+}
+
+/* ---------- results (presenter, their supervisors, the PD) ---------- */
+function viewTfResults(token) {
+  const s = S.tfSessions.find((x) => x.id === token);
+  if (!s) return `<button class="back" data-act="back">‹ Back</button><div class="empty">Feedback not found, or you don't have access to it.</div>`;
+  const resp = tfResponsesFor(token).slice().sort((a, b) => ((a.createdAt || "") < (b.createdAt || "") ? -1 : 1));
+  const qs = s.questions && s.questions.length ? s.questions : tfCfg().questions;
+  const prog = S.cur.programme || {};
+  const blocks = qs.map((q, i) => {
+    const answers = resp.map((r) => ((r.a || {})[`q${i + 1}`] || "").trim()).filter(Boolean);
+    return `<div class="card card-pad tf-q-card"><h3><span class="tf-n">${i + 1}</span>${esc(q)}</h3>${answers.length ? `<ul class="comment-list">${answers.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : `<p class="muted small">No answers.</p>`}</div>`;
+  }).join("");
+  return `<button class="back" data-act="back">‹ Back</button>
+    <div class="print-only tf-print-head"><div class="eyebrow">${esc(prog.name || "")}${prog.centre ? ` · ${esc(prog.centre)}` : ""}</div><h1>Teaching feedback summary</h1></div>
+    <div class="page-head"><div><div class="eyebrow no-print">Attendee feedback</div><h1 class="no-print">${esc(s.topic || "Teaching session")}</h1>
+      <p>${esc(s.presenter || userName(s.fellowId))} · ${esc(fmtDate(s.date))}${s.audience ? ` · ${esc(s.audience)}` : ""} · ${resp.length} response${resp.length === 1 ? "" : "s"}</p></div>
+      <div class="btn-row no-print"><button class="btn btn-sm" data-act="print">Print or save as PDF</button></div></div>
+    <dl class="kv-print print-only"><div><dt>Presenter / teacher</dt><dd>${esc(s.presenter || userName(s.fellowId))}</dd></div><div><dt>Session topic or title</dt><dd>${esc(s.topic || "")}</dd></div><div><dt>Date</dt><dd>${esc(fmtDate(s.date))}</dd></div><div><dt>Responses</dt><dd>${resp.length}</dd></div></dl>
+    <p class="muted small no-print" style="margin:-6px 0 14px">Answers are anonymous and shown in the order they arrived.</p>
+    <div class="stack"${areaStyle("academic")}>${blocks}</div>
+    <p class="muted small print-only" style="margin-top:14px">${esc(tfCfg().formTitle)}. Collected anonymously; generated ${esc(fmtDate(todayISO()))}.</p>`;
+}
+
+/* ---------- the attendee's form (no sign-in) ---------- */
+function tfDoneHere(token) { try { return safeStorage().getItem("tf_done_" + token) === "1"; } catch (e) { return false; } }
+function viewTfForm(token) {
+  const st = S.tf;
+  const cfg = tfCfg();
+  const wrap = (inner) => `<div class="tf-page"><main class="tf-main">
+    <div class="eyebrow tf-center">${esc(cfg.formTitle)}</div>
+    <h1 class="tf-title">Session feedback</h1>
+    ${inner}
+    ${S.me ? `<p class="small tf-center" style="margin-top:18px"><a href="#" data-act="back">‹ Back to the app</a></p>` : ""}
+  </main><div id="sheet-root">${sheetHTML()}</div></div>`;
+  const msg = (title, text, again) => wrap(`<div class="tf-msg card card-pad"><h2>${esc(title)}</h2><p class="muted">${esc(text)}</p>${again ? `<button class="btn" data-act="tf-again" style="margin-top:12px">Send another response</button>` : ""}</div>`);
+  if (!/^[A-Za-z0-9_-]{8,64}$/.test(token)) return msg("Link not recognised", "Please check the link or QR code you were given.");
+  if (!st || st.token !== token) {
+    S.tf = { token, status: "loading" };
+    S.store.getDocById("tfSessions", token)
+      .then((d) => { S.tf = { token, status: !d ? "missing" : d.open === false ? "closed" : "ok", doc: d, again: false }; render(); })
+      .catch(() => { S.tf = { token, status: "error" }; render(); });
+    return wrap(`<p class="muted tf-center" style="margin-top:28px">Loading…</p>`);
+  }
+  if (st.status === "loading") return wrap(`<p class="muted tf-center" style="margin-top:28px">Loading…</p>`);
+  if (st.status === "missing" || st.status === "error") return msg("Feedback not available", "This feedback link has expired or could not be loaded. Please try again later.");
+  if (st.status === "closed") return msg("Feedback closed", "The presenter is no longer collecting feedback for this session. Thank you anyway.");
+  if (st.status === "sent") return msg("Thank you", "Your feedback has been sent.", true);
+  if (tfDoneHere(token) && !st.again) return msg("Feedback sent", "You have already sent feedback for this session from this device.", true);
+  const d = st.doc;
+  const qs = d.questions && d.questions.length ? d.questions : cfg.questions;
+  return wrap(`<div class="tf-session"${areaStyle("academic")}><dl>
+      <div><dt>Presenter / teacher</dt><dd>${esc(d.presenter || "")}</dd></div>
+      <div><dt>Session topic or title</dt><dd>${esc(d.topic || "")}</dd></div>
+      <div><dt>Date</dt><dd>${esc(fmtDate(d.date))}</dd></div>
+    </dl></div>
+    <p class="tf-guide">${esc(cfg.guide)}</p>
+    <form data-form="tf" data-token="${esc(token)}" novalidate>
+      ${qs.map((q, i) => `<label class="tf-q" for="tfq-${i + 1}"><span class="tf-n">${i + 1}</span>${esc(q)}</label><textarea id="tfq-${i + 1}" name="q${i + 1}" maxlength="${TF_MAX}" data-phi></textarea><div class="warn hidden" data-phi-warn="q${i + 1}">This looks like it could identify a patient. Please leave out patient details.</div>`).join("")}
+      <div class="notice bad hidden" data-form-error style="margin-top:14px"></div>
+      <button type="submit" class="btn btn-primary btn-block tf-send">Send feedback</button>
+      <p class="tf-note">Anonymous · only the presenter and their supervisors can read responses · please don't include patient details</p>
+    </form>`);
+}
+
+/* ---------- actions ---------- */
+const TF_ACTIONS = {
+  async "tf-create"(el) {
+    const e = S.entries.find((x) => x.id === el.dataset.entry);
+    if (!e) return;
+    const token = genToken();
+    const doc = {
+      fellowId: S.me.id, viewers: [...(S.me.supervisorIds || [])], entryId: e.id, entryType: e.type,
+      presenter: S.me.name, topic: (e.data && (e.data.topic || "")) || entryTitle(S.cur, e), date: entryDate(e),
+      audience: (e.data && e.data.audience) || "", questions: tfCfg().questions.slice(0, 8), open: true
+    };
+    try { await S.store.setDoc("tfSessions", token, doc); toast("Feedback link ready"); } catch (err) { toast(err.message || "Couldn't create the link"); }
+  },
+  async "tf-toggle"(el) {
+    const s = S.tfSessions.find((x) => x.id === el.dataset.token);
+    if (!s) return;
+    const open = s.open === false;
+    if (!open && !(await askConfirm("Stop collecting feedback? The link will show that feedback has closed. You can reopen it later.", { ok: "Stop collecting" }))) return;
+    try { await S.store.patchDoc("tfSessions", s.id, { open }); toast(open ? "Collecting feedback again" : "Feedback closed"); } catch (err) { toast(err.message || "Couldn't save"); }
+  },
+  async "tf-copy"(el) {
+    const link = tfLink(el.dataset.token);
+    try { await navigator.clipboard.writeText(link); toast("Link copied"); } catch (e) {
+      const inp = el.parentElement.querySelector("input"); if (inp) { inp.focus(); inp.select(); }
+      toast("Select the link and copy it");
+    }
+  },
+  "tf-demo-open"(el) { S.tf = null; go(`#/feedback/${el.dataset.token}`); },
+  "tf-again"() { if (S.tf) { S.tf.status = "ok"; S.tf.again = true; } render(); window.scrollTo(0, 0); }
+};
+const TF_SUBMIT = {
+  async tf(form) {
+    const token = form.dataset.token;
+    const st = S.tf;
+    if (!st || !st.doc) return;
+    const fd = new FormData(form);
+    const a = {};
+    (st.doc.questions || tfCfg().questions).forEach((q, i) => { const v = String(fd.get(`q${i + 1}`) || "").trim(); if (v) a[`q${i + 1}`] = v.slice(0, TF_MAX); });
+    if (!Object.keys(a).length) { formError(form, ["Please answer at least one question."]); return; }
+    if (Object.values(a).some((v) => PHI_RE.test(v)) && !(await askConfirm("Part of your answer may identify a patient. Send anyway?", { ok: "Send anyway" }))) return;
+    const btn = $(".tf-send", form); if (btn) { btn.disabled = true; btn.textContent = "Sending…"; }
+    try {
+      await S.store.createDoc("tfResponses", { sessionId: token, fellowId: st.doc.fellowId, viewers: st.doc.viewers || [], a });
+      try { safeStorage().setItem("tf_done_" + token, "1"); } catch (e) { /* private mode */ }
+      S.tf.status = "sent"; render(); window.scrollTo(0, 0);
+    } catch (err) {
+      if (btn) { btn.disabled = false; btn.textContent = "Send feedback"; }
+      formError(form, [err && err.code === "permission-denied" ? "Feedback for this session has closed." : "Could not send. Check your connection and try again."]);
+    }
+  }
+};
+
+/* =====================================================================
    UI
    ===================================================================== */
 const S = {
   store: null, auth: null, me: null,
   users: [], entries: [], invites: [], cur: SAMPLE_CURRICULUM,
   assessments: [], msf: [], msfInvites: [], msfResponses: [], rater: null,
-  projects: [], reviews: [], reports: [],
+  projects: [], reviews: [], reports: [], rota: [], tfSessions: [], tfResponses: [],
   route: { name: "" }, unsubs: [], sheet: null, lastHash: null, confirmResolve: null,
   ui: { logType: "all", logStatus: "all", queueScope: "mine", cpdYear: new Date().getFullYear(), authTab: "signin", pendingName: "", openAreas: {}, cohortView: "cards" }
 };
@@ -5050,6 +5959,7 @@ const ICON = {
   flask: '<path d="M9 3h6M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/>',
   file: '<path d="M14 3H6.5A1.5 1.5 0 0 0 5 4.5v15A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V8z"/><path d="M14 3v5h5M8.5 13h7M8.5 17h5"/>',
   star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',
+  cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M7.5 14h3M13.5 14h3M7.5 17.5h3"/>',
   more: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
   clip: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/>',
   cog: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'
@@ -5086,11 +5996,11 @@ const typeArea = (typeId) => { const et = S.cur.entryTypes.find((t) => t.id === 
 /* ---------- routing ---------- */
 const NAV = {
   fellow: [["home", "Home", "home"], ["log", "Logbook", "book"], ["+", "Log", ""], ["assess", "Assess", "clip"], ["more", "More", "more"]],
-  supervisor: [["queue", "Sign-offs", "inbox"], ["fellows", "My fellows", "users"]],
-  pd: [["cohort", "Cohort", "grid"], ["queue", "Sign-offs", "inbox"], ["report", "Report", "file"], ["people", "People", "users"], ["settings", "Settings", "cog"]]
+  supervisor: [["queue", "Sign-offs", "inbox"], ["fellows", "My fellows", "users"], ["rota", "Rotations", "cal"]],
+  pd: [["cohort", "Cohort", "grid"], ["queue", "Sign-offs", "inbox"], ["rota", "Rotations", "cal"], ["report", "Report", "file"], ["people", "People", "users"], ["settings", "Settings", "cog"]]
 };
 const NAV_SIDE = {
-  fellow: [["home", "Home", "home"], ["log", "Logbook", "book"], ["assess", "Assessments", "clip"], ["cpd", "CPD", "award"], ["curriculum", "Curriculum", "map"], ["projects", "Research and QI", "flask"], ["documents", "Documents", "file"], ["reviews", "Reviews", "star"]]
+  fellow: [["home", "Home", "home"], ["log", "Logbook", "book"], ["assess", "Assessments", "clip"], ["rotations", "Rotations", "cal"], ["cpd", "CPD", "award"], ["curriculum", "Curriculum", "map"], ["projects", "Research and QI", "flask"], ["documents", "Documents", "file"], ["reviews", "Reviews", "star"]]
 };
 const defaultRoute = () => `#/${NAV[S.me.role][0][0]}`;
 function parseRoute() {
@@ -5124,7 +6034,7 @@ function onAuth(state) {
   S.sheet = null;
   if (state.status === "ready") {
     S.me = state.me;
-    S.users = []; S.entries = []; S.invites = []; S.assessments = []; S.msf = []; S.msfInvites = []; S.msfResponses = []; S.projects = []; S.reviews = []; S.reports = [];
+    S.users = []; S.entries = []; S.invites = []; S.assessments = []; S.msf = []; S.msfInvites = []; S.msfResponses = []; S.projects = []; S.reviews = []; S.reports = []; S.rota = []; S.tfSessions = []; S.tfResponses = [];
     S.unsubs.push(S.store.watchCurriculum((c) => { S.cur = c; dataChanged(); }));
     S.unsubs.push(S.store.watchUsers((u) => { S.users = u; const m = u.find((x) => x.id === S.me.id); if (m) S.me = { ...S.me, ...m }; dataChanged(); }));
     S.unsubs.push(S.store.watchEntries(S.me, (e) => { S.entries = e; dataChanged(); }));
@@ -5134,10 +6044,13 @@ function onAuth(state) {
     S.unsubs.push(S.store.watchMsfInvites(S.me, (r) => { S.msfInvites = r; dataChanged(); }));
     S.unsubs.push(S.store.watchCol("projects", S.me, (r) => { S.projects = r; dataChanged(); }));
     S.unsubs.push(S.store.watchCol("reviews", S.me, (r) => { S.reviews = r; dataChanged(); }));
+    S.unsubs.push(S.store.watchCol("rota", S.me, (r) => { S.rota = r; dataChanged(); }));
+    S.unsubs.push(S.store.watchCol("tfSessions", S.me, (r) => { S.tfSessions = r; dataChanged(); }));
+    S.unsubs.push(S.store.watchCol("tfResponses", S.me, (r) => { S.tfResponses = r; dataChanged(); }));
     if (S.me.role === "pd") S.unsubs.push(S.store.watchCol("reports", S.me, (r) => { S.reports = r; dataChanged(); }));
     S.unsubs.push(S.store.watchMsfResponses(S.me, (r) => { S.msfResponses = r; dataChanged(); }));
     const r = parseRoute();
-    if (r.name !== "rate" && (!r.name || !allowed(r.name))) { history.replaceState(null, "", defaultRoute()); }
+    if (r.name !== "rate" && r.name !== "feedback" && (!r.name || !allowed(r.name))) { history.replaceState(null, "", defaultRoute()); }
   } else {
     S.me = null;
   }
@@ -5161,7 +6074,7 @@ function dataChanged() {
 }
 
 const ROUTE_ROLES = {
-  home: ["fellow"], log: ["fellow"], cpd: ["fellow"], curriculum: ["fellow"],
+  home: ["fellow"], log: ["fellow"], cpd: ["fellow"], curriculum: ["fellow"], rotations: ["fellow"], rota: ["supervisor", "pd"], tfresults: ["fellow", "supervisor", "pd"],
   queue: ["supervisor", "pd"], fellows: ["supervisor"], cohort: ["pd"], report: ["pd"], people: ["pd"], person: ["pd"], settings: ["pd"],
   fellow: ["supervisor", "pd"], entry: ["fellow", "supervisor", "pd"],
   assess: ["fellow"], assessment: ["fellow", "supervisor", "pd"], msf: ["fellow", "supervisor", "pd"],
@@ -5174,6 +6087,12 @@ function render() {
   const root = $("#app");
   const rateMatch = (location.hash || "").match(/^#\/rate\/([A-Za-z0-9_-]{8,})/);
   if (rateMatch && S.store) { S.route = { name: "rate", form: true }; root.innerHTML = viewRater(rateMatch[1]); return; }
+  const tfMatch = (location.hash || "").match(/^#\/feedback\/([A-Za-z0-9_-]{8,64})/);
+  if (tfMatch && S.store) {
+    if (S.tfHash !== location.hash) { S.tf = null; S.tfHash = location.hash; }
+    S.route = { name: "feedback", form: true }; root.innerHTML = viewTfForm(tfMatch[1]); return;
+  }
+  S.tfHash = null;
   if (!S.auth) { root.innerHTML = `<div class="auth-wrap"><p class="muted">Loading…</p></div>`; return; }
   if (S.auth.status !== "ready") { S.route = { name: "auth" }; root.innerHTML = renderAuth(); return; }
   const r = parseRoute();
@@ -5185,6 +6104,7 @@ function render() {
   S.lastHash = location.hash;
   root.innerHTML = shell(body);
   if (hashChanged) window.scrollTo(0, 0);
+  fillQrCodes();
 }
 function view(r) {
   const p = r.parts;
@@ -5215,6 +6135,9 @@ function view(r) {
       if (p[2] === "self") { r.form = true; return viewMsfSelf(p[1]); }
       return viewMsf(p[1]);
     case "curriculum": return viewCoverage(S.me, true);
+    case "rotations": return viewMyRota(S.me, true);
+    case "rota": return viewRota();
+    case "tfresults": return viewTfResults(p[1]);
     case "queue": return viewQueue();
     case "fellows": return viewCohort(fellows().filter((f) => f.active !== false && (f.supervisorIds || []).includes(S.me.id)), { pd: false });
     case "cohort": return viewCohort(fellows().filter((f) => f.active !== false), { pd: true });
@@ -5234,6 +6157,7 @@ function view(r) {
         return tabs + viewAssessments(u, false);
       }
       if (tab === "curriculum") return tabs + viewCoverage(u, false);
+      if (tab === "rotations") return tabs + viewMyRota(u, false);
       return tabs + viewDashboard(u, false);
     }
     case "people":
@@ -5250,7 +6174,7 @@ function shell(body) {
   const rn = S.route.name;
   const navBtns = (list) => list.map(([k, label, ic]) => {
     if (k === "+") return `<button class="navbtn navplus" data-act="new-entry" aria-label="Log something"><span class="plus" aria-hidden="true">+</span></button>`;
-    const active = rn === k || (k === "log" && rn === "entry") || (k === "assess" && ["assessment", "msf"].includes(rn)) || (k === "more" && ["cpd", "curriculum", "projects", "documents", "reviews", "review"].includes(rn)) || (k === "reviews" && rn === "review") || (["fellows", "cohort"].includes(k) && rn === "fellow") || (k === "people" && rn === "person");
+    const active = rn === k || (k === "log" && rn === "entry") || (k === "assess" && ["assessment", "msf"].includes(rn)) || (k === "more" && ["cpd", "rotations", "curriculum", "projects", "documents", "reviews", "review"].includes(rn)) || (k === "reviews" && rn === "review") || (["fellows", "cohort"].includes(k) && rn === "fellow") || (k === "people" && rn === "person");
     const nb = navBadge(k);
     const badge = `<span class="badge ${nb ? "" : "hidden"}" data-badge="${k}">${nb}</span>`;
     return `<button class="navbtn ${active ? "active" : ""}" data-act="nav" data-to="#/${k}"${active ? ` aria-current="page"` : ""}>${icon(ic)}<span>${label}</span>${badge}</button>`;
@@ -5293,7 +6217,9 @@ function askConfirm(msg, { ok = "Confirm", danger = false } = {}) {
 function navBadge(k) {
   if (!S.me) return 0;
   if (k === "queue") return queueEntries("mine").length + assessToDo().length + msfReady("mine").length + reviewsForMe().length;
-  if (k === "more" || k === "reviews") return reviewsNeedingFellow().length;
+  if (k === "more") return reviewsNeedingFellow().length + (unseenChanges(rotaPlan(S.me.id)).length ? 1 : 0);
+  if (k === "reviews") return reviewsNeedingFellow().length;
+  if (k === "rotations") return unseenChanges(rotaPlan(S.me.id)).length ? 1 : 0;
   if (k === "documents") return documentStatuses(S.cur, S.entries.filter((e) => e.fellowId === S.me.id)).filter((d) => d.doc.required && !d.ok).length;
   if (k === "assess") return S.assessments.filter((a) => a.fellowId === S.me.id && ["completed", "declined"].includes(a.status)).length;
   return 0;
@@ -5331,7 +6257,8 @@ function reqRow(it) {
   const notes = [];
   if (it.pending) notes.push(it.req.kind === "assess" ? `${it.pending} requested` : it.req.kind === "msf" ? `${it.pending} in progress` : `${it.pending}${unit} awaiting sign-off`);
   if (it.req.dueMonth && it.rating !== "done") notes.push(`due by month ${it.req.dueMonth}`);
-  if (it.expected != null && showMeter && !it.req.dueMonth && !it.req.optional && it.rating !== "done") notes.push(`about ${Math.round(it.expected)} expected by now`);
+  if (it.note) notes.length = 0, notes.push(it.note);
+  else if (it.expected != null && showMeter && !it.req.dueMonth && !it.req.optional && it.rating !== "done" && !["quarterly", "exam", "rota"].includes(it.req.kind)) notes.push(`about ${Math.round(it.expected)} expected by now`);
   return `<li class="req">
     <div class="req-top"><span class="req-name">${esc(it.req.label)}</span><span class="req-count num">${count}</span></div>
     <div class="req-bottom">${showMeter ? meter(it.count, it.pending, it.target, it.req.optional ? null : it.expected, it.req.label) : `<div style="flex:1"></div>`}${statusChip(it.rating)}</div>
@@ -5341,7 +6268,7 @@ function reqRow(it) {
 const LEGEND = `<div class="legend"><span><i></i>Counted</span><span><i class="pending"></i>Awaiting sign-off</span><span><i class="exp"></i>Expected by now</span></div>`;
 
 function entryRow(e, { showFellow, hideStatus } = {}) {
-  const sub = [fmtDate(entryDate(e)), entrySubtitle(S.cur, e)].filter(Boolean).join(" · ");
+  const sub = [fmtDate(entryDate(e)), entrySubtitle(S.cur, e), tfCountLabel(e)].filter(Boolean).join(" · ");
   return `<li class="row" data-act="nav" data-to="#/entry/${esc(e.id)}">
     <div class="type-ic"${areaStyle(typeArea(e.type))} aria-hidden="true">${esc(typeAbbr(e.type))}</div>
     <div class="row-main"><div class="row-title">${esc(entryTitle(S.cur, e))}</div>
@@ -5355,7 +6282,7 @@ function fellowTabs(u, tab) {
   const t = (k, label) => `<button class="chip ${tab === k ? "on" : ""}" data-act="nav" data-to="#/fellow/${esc(u.id)}${k === "dashboard" ? "" : "/" + k}">${label}</button>`;
   const back = S.me.role === "pd" ? "#/cohort" : "#/fellows";
   return `<button class="back" data-act="nav" data-to="${back}">‹ ${S.me.role === "pd" ? "Cohort" : "My fellows"}</button>
-    <div class="chips">${t("dashboard", "Dashboard")}${t("log", "Logbook")}${t("assess", "Assessments")}${t("cpd", "CPD")}${t("curriculum", "Curriculum")}${t("projects", "Research and QI")}${t("documents", "Documents")}${t("reviews", "Reviews")}</div>`;
+    <div class="chips">${t("dashboard", "Dashboard")}${t("log", "Logbook")}${t("assess", "Assessments")}${t("rotations", "Rotations")}${t("cpd", "CPD")}${t("curriculum", "Curriculum")}${t("projects", "Research and QI")}${t("documents", "Documents")}${t("reviews", "Reviews")}</div>`;
 }
 
 /* ---------- Dashboard ---------- */
@@ -5447,9 +6374,10 @@ function dashboardAreas(u, ev, self) {
   const year = new Date().getFullYear();
   const cpdGroup = grp("cpd");
   cards.push({
-    uid, key: "cpd", area: "cpd", title: `CPD ${year}`, rating: c.rating, big: fmtNum(c.points), of: c.target, cap: `CPD points this year (${(S.cur.programme || {}).regulator || "regulator"} minimum)`,
-    prog: { done: Math.min(c.points, c.target), target: c.target, pending: 0, expected: c.expected },
-    next: c.points >= c.target ? "Annual requirement met" : `${fmtNum(c.target - c.points)} points to go before 31 December`,
+    uid, key: "cpd", area: "cpd", title: `CPD ${year}`, rating: c.rating, big: fmtNum(c.points), of: c.target || null,
+    cap: c.target ? `CPD points this year (${(S.cur.programme || {}).regulator || "regulator"} minimum)` : `CPD points logged this year (${c.list.length} activit${c.list.length === 1 ? "y" : "ies"})`,
+    prog: c.target ? { done: Math.min(c.points, c.target), target: c.target, pending: 0, expected: c.expected } : null,
+    next: !c.target ? "Diary only: the programme sets no points target" : c.points >= c.target ? "Annual requirement met" : `${fmtNum(c.target - c.points)} points to go before 31 December`,
     detail: cpdGroup ? detail(cpdGroup.items, lnk("cpd", "Open CPD diary"), `${cpdGroup.label}, whole fellowship`) : `<div class="detail-links" style="padding-top:14px">${lnk("cpd", "Open CPD diary")}</div>`
   });
   // Research and QI: milestones of the required project(s).
@@ -5486,36 +6414,37 @@ function dashboardAreas(u, ev, self) {
   const cov = ev.cov;
   tiles.push({ uid, key: "coverage", area: "procedures", title: "Curriculum topics", rating: cov.rating, big: cov.covered, of: cov.total,
     detail: `<ul class="req-list"><li class="req"><div class="req-top"><span class="req-name">Topic areas with at least one logged case</span><span class="req-count num">${cov.covered} <span class="of">/ ${cov.total}</span></span></div><div class="req-bottom">${meter(cov.covered, 0, cov.total, cov.expected, "Curriculum coverage")}${statusChip(cov.rating)}</div></li></ul><div class="detail-links">${lnk("curriculum", "View the map")}</div>` });
-  [["courses", "assessments", "Courses"], ["teaching", "academic", "Teaching"], ["rotations", "procedures", "Rotations"]].forEach(([id, area, title]) => {
+  [["exams", "assessments", "Exams"], ["rotations", "procedures", "Rotation blocks"], ["courses", "assessments", "Courses"], ["teaching", "academic", "Teaching"]].forEach(([id, area, title]) => {
     const g = grp(id);
     if (!g) return;
     const a = areaRating(g.items);
     const p = sumProgress(g.items);
     const done = g.items.filter((i) => i.rating === "done").length;
-    const kind = id === "teaching";
-    tiles.push({ uid, key: id, area, title, rating: a.rating, big: kind ? fmtNum(p.done) : done, of: kind ? (p.target || null) : g.items.filter((i) => !i.req.optional).length || g.items.length, detail: detail(g.items) });
+    const kind = id === "teaching" || id === "rotations";
+    tiles.push({ uid, key: id, area, title, rating: a.rating, big: kind ? fmtNum(p.done) : done, of: kind ? (p.target || null) : g.items.filter((i) => !i.req.optional).length || g.items.length,
+      detail: detail(g.items, id === "rotations" ? lnk("rotations", "See the plan") : id === "exams" ? lnk("log", "Logbook") : "") });
   });
   return `<div class="areas">${cards.map(areaCardHTML).join("")}</div>${tiles.length ? `<div class="areas-mini">${tiles.map(areaTileHTML).join("")}</div>` : ""}`;
 }
 function viewDashboard(u, self) {
   const ev = evalF(u);
   const w = ev.win;
-  const track = w.track ? w.track.name : "";
-  const when = !w.started ? `Starts ${fmtDate(u.startDate)}` : w.finished ? `Finished ${fmtDate(toISO(w.end))}` : `Month ${w.monthNo} of ${w.months}`;
+  const track = w.track && S.cur.tracks.length > 1 ? w.track.name : "";
+  const when = trainingLabel(w, u.startDate);
   const head = self
-    ? `<div class="page-head hello"><div><h1>Hi ${esc(firstName(u.name))}</h1><p>${esc(when)} · ${esc(track)}</p></div></div>`
-    : `<div class="page-head"><div><h1>${esc(u.name)}</h1><p>${esc(when)} · ${esc(track)} · Supervisors: ${esc((u.supervisorIds || []).map(userName).join(", ") || "none assigned")}</p></div></div>`;
+    ? `<div class="page-head hello"><div><h1>Hi ${esc(firstName(u.name))}</h1><p>${esc([when, track].filter(Boolean).join(" · "))}</p></div></div>`
+    : `<div class="page-head"><div><h1>${esc(u.name)}</h1><p>${esc([when, track].filter(Boolean).join(" · "))} · Supervisors: ${esc((u.supervisorIds || []).map(userName).join(", ") || "none assigned")}</p></div></div>`;
   const att = ev.att;
   const tiles = `<div class="grid-tiles three">
     <div class="tile"><div class="label">Attendance</div><div class="value num">${att.pct == null ? "–" : Math.round(att.pct) + "%"}</div><div class="foot">${statusChip(att.rating)} <span class="muted">min ${att.min}%</span>${att.pendingDays ? `<div class="muted" style="margin-top:3px">Includes ${att.pendingDays} day${att.pendingDays === 1 ? "" : "s"} awaiting approval</div>` : ""}</div></div>
     <div class="tile clickable" role="button" tabindex="0" data-act="log-filter" data-status="pending" data-fellow="${esc(u.id)}"><div class="label">Awaiting sign-off ›</div><div class="value num">${ev.pending}</div><div class="foot ${ev.returned ? "" : "muted"}">${ev.returned ? `<span class="status s-critical"><span class="dot">✕</span>${ev.returned} returned</span>` : self ? "waiting for supervisors" : "awaiting sign-off"}</div></div>
-    <div class="tile desk-only"><div class="label">Training</div><div class="value num">${w.started ? `Month ${w.monthNo}` : "Not started"}<small> of ${w.months}</small></div>
-      <div class="progress-line" title="${Math.round(w.frac * 100)}% of training time elapsed"><div style="width:${w.frac * 100}%"></div></div><div class="foot muted">${esc(!w.started ? `Starts ${fmtDate(u.startDate)}` : w.finished ? `Finished ${fmtDate(toISO(w.end))}` : `Ends ${fmtDate(toISO(w.end))}`)}</div></div>
+    ${rotaTile(u, ev, self) || `<div class="tile desk-only"><div class="label">Training</div><div class="value num">${w.started ? `Month ${w.monthNo}` : "Not started"}<small> of ${w.months}</small></div>
+      <div class="progress-line" title="${Math.round(w.frac * 100)}% of training time elapsed"><div style="width:${w.frac * 100}%"></div></div><div class="foot muted">${esc(!w.started ? `Starts ${fmtDate(u.startDate)}` : w.finished ? `Finished ${fmtDate(toISO(w.end))}` : `Ends ${fmtDate(toISO(w.end))}`)}</div></div>`}
   </div>`;
   const reflectNotice = self && ev.toReflect ? `<div class="notice" style="margin-bottom:12px">${ev.toReflect} completed ${ev.toReflect === 1 ? "assessment is" : "assessments are"} waiting for your reflection. <a href="#" data-act="nav" data-to="#/assess">Open assessments</a></div>` : "";
   const returnedNotice = self && ev.returned ? `<div class="notice bad" style="margin-bottom:12px">${ev.returned} ${ev.returned === 1 ? "entry was" : "entries were"} returned with comments. <a href="#" data-act="log-filter" data-status="returned" data-fellow="${esc(u.id)}">Review and resubmit</a></div>` : "";
   const progressHead = `<div class="section-head"><h2>${self ? "Your progress" : "Progress"}</h2><span class="muted small">Details lists every item</span></div>`;
-  return `${head}${returnedNotice}${reflectNotice}${tiles}${progressHead}${dashboardAreas(u, ev, self)}`;
+  return `${head}${rotaNotice(ev, self)}${returnedNotice}${reflectNotice}${tiles}${progressHead}${dashboardAreas(u, ev, self)}`;
 }
 
 /* ---------- Logbook ---------- */
@@ -5642,6 +6571,7 @@ function viewEntryDetail(id) {
     <div class="page-head"><div><h1>${esc(entryTitle(S.cur, e))}</h1><p>${esc(et.name)}${owner ? "" : ` · ${esc(userName(e.fellowId))}`} · logged ${esc(fmtDate((e.createdAt || "").slice(0, 10)))}</p></div>${statusPill(e.status, et)}</div>
     <div class="card"><div class="kv">${rows}</div>${soBox}</div>
     ${attachmentsViewHTML(e) ? `<div style="margin-top:12px">${attachmentsViewHTML(e)}</div>` : ""}
+    ${tfCardHTML(e) ? `<div style="margin-top:12px">${tfCardHTML(e)}</div>` : ""}
     ${review}
     ${actions.length ? `<div class="btn-row" style="margin-top:14px">${actions.join("")}</div>` : ""}`;
 }
@@ -5659,7 +6589,8 @@ function viewCPD(u, self) {
   const head = `<div class="page-head"><div>${self ? "<h1>CPD diary</h1>" : ""}<p>${esc((S.cur.cpd && S.cur.cpd.note) || "")}</p></div>
     <div class="btn-row">${self ? `<button class="btn btn-sm btn-primary" data-act="nav" data-to="#/log/new/cpd">+ Add CPD</button>` : ""}<button class="btn btn-sm" data-act="export-cpd" data-fellow="${esc(u.id)}">Export ${y} CSV</button></div></div>`;
   const chips = `<div class="chips">${years.map((yy) => `<button class="chip ${yy === y ? "on" : ""}" data-act="cpd-year" data-year="${yy}">${yy}</button>`).join("")}</div>`;
-  const pointsCard = `<div class="card"><div class="card-head"><h2>Points in ${y}</h2>${statusChip(c.rating)}</div>
+  const pointsCard = !c.target ? `<div class="grid-tiles"><div class="tile"><div class="label">Points logged in ${y}</div><div class="value num">${fmtNum(c.points)}</div></div><div class="tile"><div class="label">Activities in ${y}</div><div class="value num">${c.list.length}</div></div></div>`
+    : `<div class="card"><div class="card-head"><h2>Points in ${y}</h2>${statusChip(c.rating)}</div>
     <ul class="req-list"><li class="req"><div class="req-top"><span class="req-name">${esc(S.cur.programme.regulator || "Regulator")} annual requirement</span><span class="req-count num">${fmtNum(c.points)} <span class="of">/ ${c.target} points</span></span></div>
     <div class="req-bottom">${meter(c.points, 0, c.target, isCurrent ? c.expected : null, "CPD points")}</div>
     ${isCurrent && c.points < c.target ? `<div class="req-note">About ${Math.round(c.expected)} points expected by now</div>` : ""}</li></ul></div>`;
@@ -5702,7 +6633,7 @@ function viewQueue() {
   const revs = reviewsForMe();
   const rRows = revs.map((r) => `<li class="row" data-act="nav" data-to="#/review/${esc(r.id)}"><div class="type-ic">${icon("star")}</div><div class="row-main"><div class="row-title">${esc(r.title)}</div><div class="row-sub">${esc(userName(r.fellowId))}${S.me.role === "pd" ? ` · ${r.self ? "self-review done" : "self-review to do"} · ${r.supervisor ? "report done" : "report to do"}` : ""}</div></div><div class="row-side muted">›</div></li>`).join("");
   const leaveCard = leave.length ? `<div class="card"><div class="card-head"><h2>Leave to approve</h2><span class="muted">${leave.length}</span></div><ul class="list">${leave.map((e) => entryRow(e, { showFellow: true, hideStatus: true })).join("")}</ul></div>` : "";
-  const extra = leaveCard + (revs.length ? `<div class="card"><div class="card-head"><h2>${S.me.role === "pd" ? "Reviews to finalise" : "Reviews needing your report"}</h2><span class="muted">${revs.length}</span></div><ul class="list">${rRows}</ul></div>` : "") + (todo.length ? `<div class="card"><div class="card-head"><h2>Assessments requested from you</h2><span class="muted">${todo.length}</span></div><ul class="list">${aRows}</ul></div>` : "")
+  const extra = leaveCard + formativeCard() + (revs.length ? `<div class="card"><div class="card-head"><h2>${S.me.role === "pd" ? "Reviews to finalise" : "Reviews needing your report"}</h2><span class="muted">${revs.length}</span></div><ul class="list">${rRows}</ul></div>` : "") + (todo.length ? `<div class="card"><div class="card-head"><h2>Assessments requested from you</h2><span class="muted">${todo.length}</span></div><ul class="list">${aRows}</ul></div>` : "")
     + (ready.length ? `<div class="card"><div class="card-head"><h2>MSF to review</h2><span class="muted">${ready.length}</span></div><ul class="list">${mRows}</ul></div>` : "");
   return `<div class="page-head"><div><h1>Sign-offs</h1><p>Assessments to complete, MSF to release, then logbook entries, oldest first.</p></div></div>
     <div class="stack">${extra}<div>${chips}<div class="card"><div class="card-head"><h2>Logbook sign-offs</h2></div>${list.length ? `<ul class="list">${list.map((e) => entryRow(e, { showFellow: true, hideStatus: true })).join("")}</ul>` : `<div class="empty">Nothing waiting.</div>`}</div></div></div>`;
@@ -5717,7 +6648,7 @@ function viewFellowList(list, title, sub) {
     return `<li class="row" data-act="nav" data-to="#/fellow/${esc(f.id)}">
       <div class="avatar" style="width:36px;height:36px">${esc(initials(f.name))}</div>
       <div class="row-main"><div class="row-title">${esc(f.name)}</div>
-        <div class="row-sub wrap">${ev.win.started ? `Month ${ev.win.monthNo} of ${ev.win.months}` : `Starts ${fmtDate(f.startDate)}`} · Attendance ${ev.att.pct == null ? "–" : Math.round(ev.att.pct) + "%"} · CPD ${fmtNum(ev.cpd.points)}/${ev.cpd.target}</div>
+        <div class="row-sub wrap">${ev.win.started ? `Month ${ev.win.monthNo} of ${ev.win.months}` : `Starts ${fmtDate(f.startDate)}`} · Attendance ${ev.att.pct == null ? "–" : Math.round(ev.att.pct) + "%"} · CPD ${fmtNum(ev.cpd.points)}${ev.cpd.target ? `/${ev.cpd.target}` : " pts"}</div>
         <div class="row-sub wrap">${s.onTrack} on track · ${s.behind} slightly behind · ${s.wellBehind} behind${ev.pending ? ` · ${ev.pending} awaiting sign-off` : ""}</div></div>
       <div class="row-side">${statusChip(worst)}</div></li>`;
   }).join("");
@@ -5763,7 +6694,7 @@ function viewPersonForm(id) {
       <div data-fellow-only class="${role === "fellow" ? "" : "hidden"} form">
         <div class="field-row">
           <div class="field"><label for="p-track">Track</label><select id="p-track" name="track">${S.cur.tracks.map((t) => `<option value="${esc(t.id)}" ${u && u.track === t.id ? "selected" : ""}>${esc(t.name)}</option>`).join("")}</select></div>
-          <div class="field"><label for="p-start">Start date</label><input id="p-start" type="date" name="startDate" value="${esc((u && u.startDate) || todayISO())}"></div>
+          <div class="field"><label for="p-start">Start date</label><input id="p-start" type="date" name="startDate" value="${esc((u && u.startDate) || toISO(ayStartFor(new Date())))}"><div class="hint">Year 1 fellows started on 1 September this academic year; year 2 fellows a year earlier.</div></div>
         </div>
         <div class="field"><label>Supervisors</label><div class="card card-pad" style="box-shadow:none;display:grid;gap:8px">${sups.length ? sups.map((s) => `<label class="check"><input type="checkbox" name="supervisorIds" value="${esc(s.id)}" ${u && (u.supervisorIds || []).includes(s.id) ? "checked" : ""}>${esc(s.name)} <span class="muted small">${esc(ROLE_NAME[s.role])}</span></label>`).join("") : `<span class="muted small">Add supervisors first.</span>`}</div></div>
       </div>
@@ -5934,6 +6865,8 @@ async function onClick(ev) {
     if (ASSESS_ACTIONS[act]) { await ASSESS_ACTIONS[act](el); return; }
     if (P3_ACTIONS[act]) { await P3_ACTIONS[act](el); return; }
     if (P2_ACTIONS[act]) { await P2_ACTIONS[act](el); return; }
+    if (ROTA_ACTIONS[act]) { await ROTA_ACTIONS[act](el); return; }
+    if (TF_ACTIONS[act]) { await TF_ACTIONS[act](el); return; }
     switch (act) {
       case "nav": S.sheet = null; if (location.hash === el.dataset.to) render(); else go(el.dataset.to); break;
       case "back": S.sheet = null; if (history.length > 1) history.back(); else go(defaultRoute()); break;
@@ -6066,6 +6999,7 @@ async function onSubmit(ev) {
   try {
     if (ASSESS_SUBMIT[kind]) { await ASSESS_SUBMIT[kind](form, ev); return; }
     if (P3_SUBMIT[kind]) { await P3_SUBMIT[kind](form, ev); return; }
+    if (TF_SUBMIT[kind]) { await TF_SUBMIT[kind](form, ev); return; }
     if (P2_SUBMIT[kind]) { await P2_SUBMIT[kind](form, ev); return; }
     if (kind === "signin") {
       const fd = new FormData(form);
