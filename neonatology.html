@@ -638,6 +638,14 @@ body.focus .toast::before { color: #2E6B3A; }
 @media (max-width: 640px) { .cert-in { padding: 24px 18px 20px; } .cert-name { font-size: 34px; } .cert-sign { flex-direction: column; gap: 30px; } .cert-mark { margin-top: 0; } .poster-top h1 { font-size: 36px; } .tf-qr.poster-qr { width: 240px; height: 240px; } }
 .doc-cover { position: relative; overflow: hidden; }
 
+/* ---------- Making a PDF ---------- */
+.pdf-busy { position: fixed; inset: 0; z-index: 9999; background: #141414; color: #F4F3EE; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; font-weight: 700; font-size: 17px; }
+.pdf-busy p { margin: 0; }
+.pdf-busy .k-mark { animation: kbob 1.1s ease-in-out infinite; }
+@keyframes kbob { 50% { transform: translateY(-8px); } }
+@media (prefers-reduced-motion: reduce) { .pdf-busy .k-mark { animation: none; } }
+@media print { .pdf-busy { display: none !important; } }
+
 /* ---------- Opening screen ---------- */
 body.on-splash { background: #F4B683; }
 .splash { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: #F4B683; color: #1E1E1E; }
@@ -3230,7 +3238,7 @@ const FIREBASE_CONFIG = {
    (see email-service.gs and SETUP.md). Leave null until it's deployed. */
 const MAIL_SERVICE_URL = null;
 const FIREBASE_SDK = "https://www.gstatic.com/firebasejs/13.4.0";
-const APP_VERSION = "0.12.1 (wording)";
+const APP_VERSION = "0.12.2 (save PDF)";
 
 /* ---------- small utilities shared by all modules ---------- */
 const uidGen = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -5587,7 +5595,7 @@ function viewReview(id) {
   }
   const progress = r.snapshot ? progressSummaryHTML(r.snapshot, false) : progressSummaryHTML(makeSnapshot(evalF(fellow)), true);
   const actions = [
-    r.status !== "open" ? `<button class="btn" data-act="print">Print or save as PDF</button>` : "",
+    r.status !== "open" ? `<button class="btn btn-primary" data-act="pdf" data-pdf-name="${esc(`${r.title || "Review"} ${fellow.name}`)}">${icon("down", 18)} Save PDF</button><button class="btn" data-act="print">Print</button>` : "",
     isPD ? `<button class="btn btn-danger" data-act="delete-review" data-id="${esc(id)}">Delete review</button>` : ""
   ].join("");
   return `${whead({ title: r.title, colour: WC.year, dark: true, compact: true, back: "back" })}
@@ -6205,7 +6213,7 @@ function viewTfResults(token) {
     return `<div class="card card-pad tf-q-card"><h3><span class="tf-n">${i + 1}</span>${esc(q)}</h3>${answers.length ? `<ul class="comment-list">${answers.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>` : `<p class="muted small">No answers.</p>`}</div>`;
   }).join("");
   return `${whead({ title: "Teaching feedback", colour: AREA.academic.colour, back: "back", kicker: `${s.presenter || userName(s.fellowId)} · ${fmtDate(s.date)}`, big: s.topic || "Teaching session", bigText: true,
-      sub: esc(`${resp.length} response${resp.length === 1 ? "" : "s"}${s.audience ? ` · ${s.audience}` : ""}`), acts: [act("print", "Print or PDF", `data-act="print"`)] })}
+      sub: esc(`${resp.length} response${resp.length === 1 ? "" : "s"}${s.audience ? ` · ${s.audience}` : ""}`), acts: pdfActs(`Teaching feedback ${s.topic || ""} ${s.date || ""}`) })}
     <div class="print-only tf-print-head"><div class="eyebrow">${esc([prog.name, centreInfo().name].filter(Boolean).join(" · "))}</div><h1>Teaching feedback summary</h1></div>
     <dl class="kv-print print-only"><div><dt>Presenter / teacher</dt><dd>${esc(s.presenter || userName(s.fellowId))}</dd></div><div><dt>Session topic or title</dt><dd>${esc(s.topic || "")}</dd></div><div><dt>Date</dt><dd>${esc(fmtDate(s.date))}</dd></div><div><dt>Responses</dt><dd>${resp.length}</dd></div></dl>
     <div class="stack"${areaStyle("academic")}>${blocks}</div>
@@ -6348,7 +6356,7 @@ function viewCpdDiary(u, self) {
     ["Name", u.name], ["Supervisors", supNames(u)], ["CPD points", `${fmtNum(c.points)}${c.target ? ` of ${c.target}` : ""}`], ["KMPDC-accredited points", fmtNum(accredited)]
   ], body);
   const head = whead({ title: "CPD diary", colour: AREA.cpd.colour, compact: true, back: fellowRoute(u, self, "cpd"), backLabel: "Back to CPD",
-    acts: [act("print", "Print or save as PDF", `data-act="print"`)] });
+    acts: pdfActs(`CPD diary ${u.name} ${cpdYearLabel(y, S.cur)}`) });
   const chips = years.length > 1 ? `<div class="chips">${years.map((yy) => `<button class="chip ${yy === y ? "on" : ""}" data-act="cpd-year" data-year="${yy}">${esc(cpdYearLabel(yy, S.cur))}</button>`).join("")}</div>` : "";
   return `${head}${chips}${sheet}`;
 }
@@ -6389,7 +6397,7 @@ function viewTrainingSummary(u, self) {
     ["CPD points", `${fmtNum(ev.cpd.points)} in ${cpdYearLabel(ev.cpd.year, S.cur)}`], ["Overall", RATING[overallRating(ev.summary)].label]
   ], docSection("Logbook", glance) + groups + rota + exHTML + revHTML, docCover("Summary of training", u.name, `${trainingLabel(w, u.startDate)} · as at ${fmtDate(todayISO())}`));
   const head = whead({ title: "Summary of training", colour: WC.log, compact: true, back: fellowRoute(u, self, "log"), backLabel: "Back to logbook",
-    acts: [act("print", "Print or save as PDF", `data-act="print"`)] });
+    acts: pdfActs(`Summary of training ${u.name}`) });
   return `${head}${sheet}`;
 }
 
@@ -6853,7 +6861,7 @@ function pouchEmpty() {
 /* ---------- teaching feedback poster ---------- */
 function viewTfPoster(token) {
   const s = (S.tfSessions || []).find((x) => x.id === token);
-  const head = whead({ title: "Feedback poster", colour: AREA.academic.colour, compact: true, back: "back", acts: s ? [act("print", "Print or save as PDF", `data-act="print"`)] : [] });
+  const head = whead({ title: "Feedback poster", colour: AREA.academic.colour, compact: true, back: "back", acts: s ? pdfActs(`Feedback poster ${s.topic || ""}`, `data-pdf-target=".poster" data-pdf-margin="0" data-pdf-one="1"`) : [] });
   if (!s) return `${head}<div class="empty">Feedback not found, or you don't have access to it.</div>`;
   const ci = centreInfo();
   const link = tfLink(s.id);
@@ -6879,7 +6887,7 @@ const NUM_WORD = ["zero", "one", "two", "three", "four", "five", "six"];
 function viewCertificate(u, self) {
   const r = completionReview(u);
   const head = whead({ title: "Certificate", colour: WC.year, dark: true, compact: true, back: fellowRoute(u, self, "reviews"), backLabel: "Back to reviews",
-    acts: r ? [act("print", "Print or save as PDF", `data-act="print"`)] : [] });
+    acts: r ? pdfActs(`Certificate ${u.name}`, `data-pdf-target=".cert" data-pdf-orient="l" data-pdf-margin="10" data-pdf-one="1"`) : [] });
   if (!r) return `${head}<div class="card card-pad"><p class="muted" style="margin:0">The certificate appears once the final outcome, Fellowship completed, has been recorded.</p></div>`;
   const prog = S.cur.programme || {};
   const ci = centreInfo();
@@ -7038,6 +7046,227 @@ function docCover(title, name, line) {
     <div class="dc-top">${kMark(60, true)}${ci.logo ? `<span class="k-logo-box">${centreLogo(60)}</span>` : ""}</div>
     <div class="dc-bottom"><div class="dc-kick">${esc([prog.name, ci.name].filter(Boolean).join(" · "))}</div><div class="dc-title">${esc(title)}</div><div class="dc-name">${esc(name)}</div><div class="dc-line">${esc(line)}</div></div>
   </section>`;
+}
+
+/* =====================================================================
+   SAVE AS PDF. The app draws the page into a real PDF file and hands it
+   over, because the browser's print (window.print) quietly does nothing
+   in home-screen apps, in-app browsers such as WhatsApp's, and embedded
+   previews. The page is laid out with the print styles, cut into A4
+   pages between rows and paragraphs, drawn with html2canvas and put
+   together with jsPDF (both loaded only when needed).
+   ===================================================================== */
+const PDF_LIBS = {
+  canvas: { url: "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js", ok: () => window.html2canvas },
+  pdf: { url: "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js", ok: () => window.jspdf && window.jspdf.jsPDF }
+};
+const pdfLoading = {};
+function loadPdfLib(k) {
+  const L = PDF_LIBS[k];
+  if (L.ok()) return Promise.resolve(L.ok());
+  if (!pdfLoading[k]) {
+    pdfLoading[k] = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = L.url; s.async = true; s.crossOrigin = "anonymous";
+      s.onload = () => (L.ok() ? resolve(L.ok()) : reject(new Error("missing")));
+      s.onerror = () => { pdfLoading[k] = null; reject(new Error("offline")); };
+      document.head.appendChild(s);
+    });
+  }
+  return pdfLoading[k];
+}
+
+/* The print styles, copied once under body.pdf-capture so the page can be laid out as it prints. */
+let pdfCssAdded = false;
+function addPdfCss() {
+  if (pdfCssAdded) return;
+  pdfCssAdded = true;
+  const pre = (sel) => sel.split(",").map((s) => {
+    s = s.trim();
+    return /^(html|body)\b/.test(s) ? s.replace(/^(html|body)/, "body.pdf-capture") : `body.pdf-capture ${s}`;
+  }).join(", ");
+  const out = [];
+  for (const sh of Array.from(document.styleSheets)) {
+    let rules;
+    try { rules = sh.cssRules; } catch (e) { continue; }
+    for (const r of Array.from(rules || [])) {
+      if (!(r instanceof CSSMediaRule) || !/\bprint\b/.test(r.media.mediaText)) continue;
+      for (const x of Array.from(r.cssRules)) if (x.selectorText) out.push(`${pre(x.selectorText)} { ${x.style.cssText} }`);
+    }
+  }
+  out.push("body.pdf-capture { background: #fff !important; }");
+  const st = document.createElement("style");
+  st.textContent = out.join("\n");
+  document.head.appendChild(st);
+}
+
+const mm2px = (mm) => Math.round((mm * 96) / 25.4);
+/* Page breaks: after the cover, else at the last row or paragraph edge that fits. */
+function pdfPages(el, total, hpx) {
+  const top = el.getBoundingClientRect().top;
+  const forced = $$(".doc-cover", el).map((c) => Math.round(c.getBoundingClientRect().bottom - top)).filter((v) => v > 0 && v < total);
+  const edges = new Set();
+  el.querySelectorAll("tr, li, p, h1, h2, h3, h4, section, header, footer, table, .card, .tile, .kv > div, .doc-meta > div, .row, .signoff-box, .notice, .field, .doc-sec, .tf-q-card").forEach((n) => {
+    const r = n.getBoundingClientRect();
+    if (r.height) { edges.add(Math.round(r.top - top)); edges.add(Math.round(r.bottom - top)); }
+  });
+  const list = [...edges].filter((v) => v > 0 && v < total).sort((a, b) => a - b);
+  const pages = [];
+  let s = 0;
+  while (s < total - 2 && pages.length < 200) {
+    const lim = s + hpx;
+    const f = forced.find((v) => v > s + 4 && v <= lim);
+    let e;
+    if (f) e = f;
+    else if (lim >= total) e = total;
+    else {
+      const ok = list.filter((v) => v > s + hpx * 0.45 && v <= lim);
+      e = ok.length ? ok[ok.length - 1] : lim;
+    }
+    pages.push([s, e]);
+    s = e;
+  }
+  return pages;
+}
+
+function pdfBusy(text) {
+  let b = $(".pdf-busy");
+  if (!text) { if (b) b.remove(); return; }
+  if (!b) {
+    b = document.createElement("div");
+    b.className = "pdf-busy";
+    b.setAttribute("role", "status");
+    b.innerHTML = `${kMark(56, false, true)}<p></p>`;
+    document.body.appendChild(b);
+  }
+  b.querySelector("p").textContent = text;
+}
+
+/* A file name with only letters, digits, spaces and . _ - */
+const safeFileName = (s) => String(s || "document").replace(/[–—]/g, "-").replace(/[^\p{L}\p{N} ._-]+/gu, " ").replace(/\s+/g, " ").trim() || "document";
+
+async function savePdf(o) {
+  const name = `${safeFileName(o.name)}.pdf`;
+  const land = o.orient === "l";
+  const margin = o.margin;
+  const pageW = land ? 297 : 210, pageH = land ? 210 : 297;
+  const cw = pageW - 2 * margin, ch = pageH - 2 * margin;
+  const wpx = mm2px(cw), hpx = mm2px(ch);
+  let blob = null;
+  const size = document.createElement("style");
+  size.textContent = `body.pdf-capture main.layout { width: ${wpx}px !important; max-width: none !important; margin: 0 !important; padding: 0 !important; }
+    body.pdf-capture ${o.target} { width: ${wpx}px !important; max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+    ${o.onePage ? `body.pdf-capture ${o.target} { height: ${hpx}px !important; min-height: ${hpx}px !important; }` : ""}`;
+  pdfBusy("Making your PDF…");
+  const scrollWas = window.scrollY;
+  try {
+    const [h2c, JsPDF] = await Promise.all([loadPdfLib("canvas"), loadPdfLib("pdf")]);
+    addPdfCss();
+    document.head.appendChild(size);
+    document.body.classList.add("pdf-capture");
+    window.scrollTo(0, 0);
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    try { await document.fonts.ready; } catch (e) { /* system fonts */ }
+    const el = $(o.target);
+    if (!el) throw new Error("There's nothing to save on this page.");
+    const total = Math.max(1, Math.ceil(el.getBoundingClientRect().height));
+    const pages = o.onePage ? [[0, Math.min(total, hpx)]] : pdfPages(el, total, hpx);
+    const doc = new JsPDF({ orientation: land ? "landscape" : "portrait", unit: "mm", format: "a4", compress: true });
+    const k = cw / wpx;
+    const base = { backgroundColor: "#ffffff", useCORS: true, logging: false, scale: 2, width: wpx };
+    // Short documents are drawn once and cut up; long ones a page at a time, to stay within phone memory.
+    const whole = wpx * total * 4 <= 14e6 ? await h2c(el, { ...base, height: total }) : null;
+    for (let i = 0; i < pages.length; i++) {
+      const [a, b] = pages[i];
+      if (pages.length > 1) pdfBusy(`Making your PDF… page ${i + 1} of ${pages.length}`);
+      let canvas;
+      if (whole) {
+        canvas = document.createElement("canvas");
+        canvas.width = whole.width; canvas.height = Math.max(1, Math.round((b - a) * 2));
+        canvas.getContext("2d").drawImage(whole, 0, Math.round(a * 2), whole.width, canvas.height, 0, 0, whole.width, canvas.height);
+      } else {
+        canvas = await h2c(el, { ...base, y: a, height: b - a });
+      }
+      if (i) doc.addPage();
+      doc.addImage(canvas.toDataURL("image/jpeg", 0.92), "JPEG", margin, margin, cw, (b - a) * k, undefined, "FAST");
+    }
+    doc.setProperties({ title: o.name, creator: BRAND.name });
+    blob = doc.output("blob");
+  } catch (e) {
+    toast(e && e.message === "offline" ? "Making a PDF needs an internet connection the first time. Try again when you're online." : (e && e.message) || "Couldn't make the PDF.");
+  } finally {
+    document.body.classList.remove("pdf-capture");
+    size.remove();
+    window.scrollTo(0, scrollWas);
+    pdfBusy(null);
+  }
+  if (blob) await deliverFile(blob, name);
+}
+
+/* ---------- handing a file to the person ---------- */
+const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isFramed = () => { try { return window.self !== window.top; } catch (e) { return true; } };
+let claudeDl;
+/* Inside the Claude viewer, files are saved through its downloads capability. */
+function claudeDownloads() {
+  if (claudeDl !== undefined) return claudeDl;
+  if (!window.claude || typeof window.claude.use !== "function") { claudeDl = Promise.resolve(null); return claudeDl; }
+  claudeDl = Promise.race([Promise.resolve(window.claude.use("downloads")).catch(() => null), new Promise((r) => setTimeout(() => r(null), 5000))]);
+  return claudeDl;
+}
+let pendingFile = null;
+async function deliverFile(blob, filename, textFallback) {
+  const dl = await claudeDownloads();
+  if (dl) {
+    try { await dl.save({ filename, data: blob }); toast("Saved"); return; }
+    catch (e) {
+      const code = e && e.code;
+      if (code === "declined") return;
+      if (code === "host_unavailable") { toast("This app can't save files. Open the page in a browser or on a computer to save it."); return; }
+      if (code === "rate_limited") { toast("A save is already waiting for you. Try again in a moment."); return; }
+    }
+  }
+  if (isIOS() && navigator.canShare) {
+    const file = new File([blob], filename, { type: blob.type || "application/octet-stream" });
+    if (navigator.canShare({ files: [file] })) {
+      // iPhones only open the share sheet straight from a tap, so the file waits behind a button.
+      pendingFile = file;
+      S.sheet = `<h2>${esc(filename)}</h2><p class="muted" style="margin:6px 0 16px">Your file is ready. Choose Save to Files, or send it to an app.</p>
+        <div class="btn-row" style="justify-content:flex-end"><button class="btn" data-act="close-sheet-btn">Close</button><button class="btn btn-primary" data-act="share-file">${icon("send", 18)} Share or save</button></div>`;
+      renderSheet();
+      return;
+    }
+  }
+  if (isFramed() && textFallback !== undefined) {
+    S.sheet = `<h2>${esc(filename)}</h2><p class="muted small" style="margin:0 0 10px">Saving files is blocked here, so copy the text below.</p>
+      <div class="field"><textarea id="export-text" class="code" readonly style="min-height:220px">${esc(textFallback)}</textarea></div>
+      <div class="btn-row" style="justify-content:flex-end;margin-top:10px"><button class="btn" data-act="close-sheet-btn">Close</button><button class="btn btn-primary" data-act="copy-export">Copy</button></div>`;
+    renderSheet();
+    return;
+  }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  toast(isFramed() ? "If nothing downloads, open the app in its own browser tab to save files." : `Saved ${filename}`);
+}
+
+const PDF_ACTIONS = {
+  async pdf(el) {
+    const d = el.dataset;
+    await savePdf({ target: d.pdfTarget || "main.layout", orient: d.pdfOrient || "p", margin: d.pdfMargin !== undefined ? Number(d.pdfMargin) : 14, onePage: d.pdfOne === "1", name: d.pdfName || document.title });
+  },
+  async "share-file"() {
+    if (!pendingFile) return;
+    try { await navigator.share({ files: [pendingFile], title: pendingFile.name }); closeSheet(); }
+    catch (e) { if (!e || e.name !== "AbortError") toast("Couldn't open the share sheet."); }
+  }
+};
+/* The "Save PDF" and "Print" pair used on every printable page. */
+function pdfActs(name, extra = "") {
+  return [act("down", "Save PDF", `data-act="pdf" data-pdf-name="${esc(name)}" ${extra}`), act("print", "Print", `data-act="print"`)];
 }
 
 /* =====================================================================
@@ -8289,23 +8518,7 @@ function formError(form, msgs) {
   box.scrollIntoView({ block: "center", behavior: "smooth" });
 }
 function download(name, text, type = "text/csv") {
-  let framed = true;
-  try { framed = window.self !== window.top; } catch (e) { framed = true; }
-  if (framed) {
-    // Embedded previews block downloads, so offer the text to copy instead.
-    S.sheet = `<h2>${esc(name)}</h2><p class="muted small" style="margin:0 0 10px">Copy the text below.</p>
-      <div class="field"><textarea id="export-text" class="code" readonly style="min-height:220px">${esc(text)}</textarea></div>
-      <div class="btn-row" style="justify-content:flex-end;margin-top:10px"><button class="btn" data-act="close-sheet-btn">Close</button><button class="btn btn-primary" data-act="copy-export">Copy</button></div>`;
-    renderSheet();
-    return;
-  }
-  const blob = new Blob([text], { type });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  return deliverFile(new Blob([text], { type }), name, text);
 }
 const slug = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -8329,6 +8542,7 @@ async function onClick(ev) {
     if (TF_ACTIONS[act]) { await TF_ACTIONS[act](el); return; }
     if (STAFF_ACTIONS[act]) { await STAFF_ACTIONS[act](el); return; }
     if (BRAND_ACTIONS[act]) { await BRAND_ACTIONS[act](el); return; }
+    if (PDF_ACTIONS[act]) { await PDF_ACTIONS[act](el); return; }
     switch (act) {
       case "review-start": S.sheet = null; S.ui.reviewedIds = []; S.ui.reviewSkipped = []; if (location.hash === "#/review-next") render(); else go("#/review-next"); break;
       case "nav": S.sheet = null; if (location.hash === el.dataset.to) render(); else go(el.dataset.to); break;
