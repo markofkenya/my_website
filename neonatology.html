@@ -638,6 +638,17 @@ body.focus .toast::before { color: #2E6B3A; }
 @media (max-width: 640px) { .cert-in { padding: 24px 18px 20px; } .cert-name { font-size: 34px; } .cert-sign { flex-direction: column; gap: 30px; } .cert-mark { margin-top: 0; } .poster-top h1 { font-size: 36px; } .tf-qr.poster-qr { width: 240px; height: 240px; } }
 .doc-cover { position: relative; overflow: hidden; }
 
+/* ---------- New version banner ---------- */
+.update-bar { background: #1E1E1E; color: #F4F3EE; border-bottom: 2px solid var(--line-ink); padding: 10px 12px 10px 16px; }
+.ub-in { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+.ub-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ub-text b { font-size: 15.5px; }
+.ub-text span { font-size: 13.5px; color: #B9B5AC; line-height: 1.3; margin-top: 1px; }
+.ub-go { background: #F4B683; border-color: #F4B683; color: #1E1E1E; min-height: 44px; padding: 0 18px; }
+.ub-x { width: 40px; height: 44px; border: 0; background: none; color: #B9B5AC; display: grid; place-items: center; cursor: pointer; flex: none; }
+.ub-x:hover { color: #F4F3EE; }
+@media print { .update-bar { display: none !important; } }
+
 /* ---------- Making a PDF ---------- */
 .pdf-busy { position: fixed; inset: 0; z-index: 9999; background: #141414; color: #F4F3EE; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; font-weight: 700; font-size: 17px; }
 .pdf-busy p { margin: 0; }
@@ -3238,7 +3249,9 @@ const FIREBASE_CONFIG = {
    (see email-service.gs and SETUP.md). Leave null until it's deployed. */
 const MAIL_SERVICE_URL = null;
 const FIREBASE_SDK = "https://www.gstatic.com/firebasejs/13.4.0";
-const APP_VERSION = "0.12.2 (save PDF)";
+const APP_VERSION = "0.13.0 (update banner)";
+// One line on what this version brings, shown in the "New version ready" banner.
+const APP_NOTE = "Kangaroo now tells you when a new version is ready.";
 
 /* ---------- small utilities shared by all modules ---------- */
 const uidGen = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
@@ -7270,6 +7283,73 @@ function pdfActs(name, extra = "") {
 }
 
 /* =====================================================================
+   NEW VERSION BANNER. Phones resume an app rather than reload it, so an
+   open copy can run an old version for days. The app quietly fetches its
+   own page (when it opens, whenever it comes back on screen, at most once
+   a minute, and every half hour while open), reads the version written in
+   it, and if it differs shows "New version ready" with a Refresh button.
+   Nothing reloads by itself, so nobody loses a half-filled form.
+   ===================================================================== */
+const UPDATE_GAP = 60 * 1000;
+let updateLast = 0, updateFound = null, updateHidden = null;
+async function checkForUpdate(force) {
+  if (isFramed() || !/^https?:$/.test(location.protocol)) return;
+  const now = Date.now();
+  if (!force && now - updateLast < UPDATE_GAP) return;
+  updateLast = now;
+  try {
+    const res = await fetch(`${location.pathname}?check=${now}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const text = await res.text();
+    // Patterns built from pieces so this script's own text never matches them.
+    const v = (text.match(new RegExp("const APP_" + "VERSION = \"([^\"]+)\"")) || [])[1];
+    if (!v || v === APP_VERSION) return;
+    updateFound = { version: v, note: (text.match(new RegExp("const APP_" + "NOTE = \"([^\"]*)\"")) || [])[1] || "" };
+    showUpdateBanner();
+  } catch (e) { /* offline: try again later */ }
+}
+/* A strip at the top of the page (part of the page, so it never covers a button). */
+function updateBarHTML() {
+  if (!updateFound || updateHidden === updateFound.version) return "";
+  return `<div class="update-bar" role="status"><div class="ub-in">${kMark(34, false, true)}<div class="ub-text"><b>New version ready</b>${updateFound.note ? `<span>${esc(updateFound.note)}</span>` : ""}</div>
+    <button class="btn ub-go" type="button" data-act="update-now">Refresh</button><button class="ub-x" type="button" data-act="update-later" aria-label="Not now">${icon("x", 18)}</button></div></div>`;
+}
+function showUpdateBanner() {
+  const html = updateBarHTML();
+  const old = $(".update-bar");
+  if (old) { if (html) old.outerHTML = html; else old.remove(); return; }
+  const main = $("main.layout");
+  if (html && main) main.insertAdjacentHTML("beforebegin", html);
+}
+const UPDATE_ACTIONS = {
+  async "update-now"() {
+    if (S.route && S.route.form && !(await askConfirm("Refresh now? Anything you haven't saved on this page will be lost.", { ok: "Refresh" }))) return;
+    location.reload();
+  },
+  "update-later"() {
+    updateHidden = updateFound && updateFound.version;
+    showUpdateBanner();
+  }
+};
+/* After a refresh: a quiet note saying what changed. */
+function noteUpdated() {
+  try {
+    const st = safeStorage();
+    const was = st.getItem("kangaroo-version");
+    st.setItem("kangaroo-version", APP_VERSION);
+    if (was && was !== APP_VERSION) setTimeout(() => toast(`Kangaroo updated${APP_NOTE ? `: ${APP_NOTE}` : ""}`), 900);
+  } catch (e) { /* storage blocked */ }
+}
+function startUpdateChecks() {
+  noteUpdated();
+  setTimeout(() => checkForUpdate(true), 8000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkForUpdate(); });
+  window.addEventListener("focus", () => checkForUpdate());
+  window.addEventListener("online", () => checkForUpdate(true));
+  setInterval(() => { if (document.visibilityState === "visible") checkForUpdate(true); }, 30 * 60 * 1000);
+}
+
+/* =====================================================================
    UI
    ===================================================================== */
 const S = {
@@ -7442,6 +7522,7 @@ function boot() {
     S.store = store;
     guardStore(store);
     installManifest();
+    startUpdateChecks();
     store.onAuth(onAuth);
   }).catch((err) => {
     $("#app").innerHTML = `<div class="auth-wrap"><div class="auth card card-pad"><h2>Could not start</h2><p class="muted">${esc(err.message || err)}</p><p class="small muted">Check the Firebase config at the top of the file and that this device is online.</p></div></div>`;
@@ -7621,7 +7702,7 @@ function shell(body) {
   return `
   <div class="app role-${role}">
     ${S.store.mode === "demo" ? `<div class="demo-banner">Demo: fictional data, kept in this browser only. <a href="#" data-act="profile">Switch person</a></div>` : ""}
-    ${lockBar()}
+    ${updateBarHTML()}${lockBar()}
     <main id="main" class="layout ${home ? "home" : "detail"} ${wide ? "wide" : "narrow"}">${body}</main>
     <div id="sheet-root">${sheetHTML()}</div>
   </div>`;
@@ -8543,6 +8624,7 @@ async function onClick(ev) {
     if (STAFF_ACTIONS[act]) { await STAFF_ACTIONS[act](el); return; }
     if (BRAND_ACTIONS[act]) { await BRAND_ACTIONS[act](el); return; }
     if (PDF_ACTIONS[act]) { await PDF_ACTIONS[act](el); return; }
+    if (UPDATE_ACTIONS[act]) { await UPDATE_ACTIONS[act](el); return; }
     switch (act) {
       case "review-start": S.sheet = null; S.ui.reviewedIds = []; S.ui.reviewSkipped = []; if (location.hash === "#/review-next") render(); else go("#/review-next"); break;
       case "nav": S.sheet = null; if (location.hash === el.dataset.to) render(); else go(el.dataset.to); break;
