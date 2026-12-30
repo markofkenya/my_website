@@ -69,7 +69,7 @@ summary{cursor:pointer;font-weight:700;min-height:46px;display:flex;align-items:
 <div id="fam">
 <div id="sky"><canvas id="cv" role="img" aria-label="Animated scene of the current event"></canvas></div>
 <div id="panel" aria-live="polite"><div class="yr">2027</div><h1 class="mo">Maugo Olympics</h1></div>
-<div id="foot"><button id="bStand">Standings</button><button id="bMine">On this phone</button><button id="bHost">Host</button></div>
+<div id="foot"><button id="bStand">Standings</button><button id="bMine">On this phone</button><button id="bHost" hidden>Host controls</button></div>
 </div>
 
 <style>
@@ -123,13 +123,13 @@ dialog::backdrop{background:#26374fcc}dialog h2{font-size:32px}
 #toast{position:fixed;inset:0 0 auto;margin:auto;background:var(--coral);color:var(--paper);padding:8px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:64px;font-weight:700}
 </style>
 <dialog id="sheet" aria-label="Details"><div class="top"><h2 id="sh"></h2><button id="sx">Close</button></div><div class="prev" id="spv" hidden><canvas id="sv" role="img" aria-label="Animated preview"></canvas></div><div id="sb"></div></dialog>
-<dialog id="pin" aria-label="Host PIN"><label for="pinin">Host PIN</label><input id="pinin" inputmode="numeric" autocomplete="off"><p class="hint" id="pinmsg"></p><div class="acts"><button class="main" id="pinok">Open host controls</button><button id="pinno">Cancel</button></div></dialog>
 <div id="toast" hidden><span id="tmsg"></span><button id="undo">Undo</button></div>
 
 <script>
 /* ---- SETUP for your own website: paste your Firebase Realtime Database URL between the quotes. ---- */
 const DB_URL = 'https://maugo-olympics-default-rtdb.europe-west1.firebasedatabase.app';
-const HOST_PIN = '2027';
+/* Only a phone that has opened the private host link gets the host controls. This is a one-way fingerprint of that link's key, not the key. */
+const HOST_HASH = '195e2a23cc031b337af646054d6a6831557cd39b583f223068a0e35b4439fc15';
 const EVENT = 'maugo2027/live';
 </script>
 <script>
@@ -434,7 +434,7 @@ const shown=()=>{const s=st(),E=evs(),n=evNo();return s.stage==='final'?E:s.stag
 const dayOf=id=>{const n=evs().findIndex(g=>g.id===id);return n<0?.4:.08+.8*n/Math.max(1,evs().length-1)};
 
 /* ---------- this phone ---------- */
-let me=jget('maugo-me2')||{ppl:[]},ui='',host=(!web||jget('maugo-pin')===HOST_PIN)&&jget('maugo-host2')===true,tab='now',open=null,arm='',grp='adult',hair=2,editId='',col=COL[0],cardId='',cardAt='';
+let me=jget('maugo-me2')||{ppl:[]},ui='',allowed=!web,host=!web&&jget('maugo-host2')===true,tab='now',open=null,arm='',grp='adult',hair=2,editId='',col=COL[0],cardId='',cardAt='';
 const saveMe=()=>jset('maugo-me2',me),dev=me.dev||(me.dev=rid(),jset('maugo-me2',me),me.dev),mine=()=>me.ppl.map(id=>({...alive('players/'+id),id,ok:alive('players/'+id)})).filter(p=>p.ok);
 const nickOf=p=>p.nick||p.name||'Player',bib=p=>`<i class="bib${edge(hue(p))}" style="--c:${hue(p)};--t:${inkOn(hue(p))}">${p?.num||'?'}</i>`,names=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
 const nextNo=()=>Math.max(0,...list('players').map(p=>p.num||0))+1,freeCol=()=>{const u=list('players').map(hue);return COL.map((c,i)=>[u.filter(x=>x===c).length,i,c]).sort((a,b)=>a[0]-b[0]||a[1]-b[1])[0][2]};
@@ -491,13 +491,15 @@ function drawFam(){
   if(html!==lastHTML){lastHTML=html;const k=sc+(data.k||'')+st().step+(mode||''),fresh=k!==lastKey;lastKey=k;const same_=ui==='form'&&$('fn')&&formOf===editId,kept=!same_?[]:['fn','fk'].map(i=>[i,$(i)?.value]),o=$('an'),typed=o&&o.value!==o.defaultValue?[o.dataset.for,o.value]:null;$('panel').innerHTML=html;kept.forEach(([i,v])=>{if($(i)&&v!=null)$(i).value=v});if(typed&&$('an')?.dataset.for===typed[0]&&$('an').defaultValue!==typed[1])$('an').value=typed[1];$('panel').className=fresh?'rise '+(cls||''):'';formOf=ui==='form'?editId:null;if(!same_&&ui==='form'&&editId){const p=get('players/'+editId);$('fn').value=p.name||'';$('fk').value=p.nick||''}}
   document.querySelectorAll('.cast button').forEach((b,i)=>Art.portrait(b.firstChild,{grp:b.dataset.grp,hair:+b.dataset.hair,color:col,seed:'c'+i,skin:i%5}));
   setBars($('bars'),bars);tick();
-  $('bStand').hidden=st().stage==='lobby'||ui==='form';$('bMine').hidden=!mine().length||!!ui;$('bHost').textContent=web&&!host?'Host':'Host controls';
+  $('bStand').hidden=st().stage==='lobby'||ui==='form';$('bMine').hidden=!mine().length||!!ui;$('bHost').hidden=!allowed;
 }
 const line=t=>t.replace(/\s*\n\s*/g,' '),grow=()=>document.querySelectorAll('textarea[rows="1"]').forEach(t=>{if(!t.offsetParent)return;t.style.height='auto';t.style.height=t.scrollHeight+4+'px'});
 addEventListener('input',e=>{if(e.target.matches?.('textarea[rows="1"]'))grow()});addEventListener('resize',()=>grow());document.fonts?.ready.then(()=>grow());
 function draw(){document.body.classList.toggle('hosting',host);drawFam();if(host)drawHost();if(open)sheet();grow()}
 
 /* ---------- host ---------- */
+/* once an event has been played there is nothing left to skip */
+const played=id=>{const g=alive('games/'+id);return!!g&&(shown().some(x=>x.id===id)||given(g)||Object.values(g.score||{}).some(v=>Number(v)>0)||list('answers').some(a=>a.game===id))};
 const keeps=g=>g.keep??g.id==='cups';
 const scoreRows=g=>{const P=list('players'),ph=!!PH[g.id],T=ph?totals(g.id):{},k=!ph&&keeps(g);if(!P.length)return'<p>Nobody has joined yet. Add people in the People tab.</p>';
   return(TIPS[g.id]?`<p class="hint">${TIPS[g.id]}</p>`:'')+(g.id==='threelegged'?'<p class="hint">Pairs win together, so give the same medal to both people.</p>':'')+P.map(p=>{const i=esc(p.id),n=esc(nickOf(p));return`<div class="row"><span class="nm">${bib(p)}<span>${n}${ph&&T[p.id]?`<small> ${T[p.id]} ${T[p.id]===1?'point':'points'}</small>`:''}</span></span><span class="give">${M.map((m,j)=>`<button data-a="medal" data-g="${esc(g.id)}" data-m="${m}" data-t="${i}" style="--m:var(--${m})" aria-label="${m} for ${n}" aria-pressed="${arr(g[m]).includes(p.id)}">${'GSB'[j]}</button>`).join('')}</span>${k?`<span class="count"><span>Points</span><button data-a="pt" data-d="-1" data-g="${esc(g.id)}" data-t="${i}" aria-label="Take one from ${n}">−</button><span class="big">${Number(g.score?.[p.id])||0}</span><button data-a="pt" data-d="1" data-g="${esc(g.id)}" data-t="${i}" aria-label="Add one to ${n}">+</button></span>`:''}</div>`}).join('')+`<div class="acts">${k||ph?`<button data-a="auto" data-g="${esc(g.id)}">Award medals by points</button>`:''}${ph?'':`<button data-a="keep" data-g="${esc(g.id)}">${k?'Hide point counters':'Count points'}</button>`}</div>`};
@@ -511,11 +513,11 @@ function drawHost(){
     if(s.stage==='lobby')h=`<h2>${P.length} ${P.length===1?'person':'people'} in the stadium</h2><p>Everyone competes alone. Start when the family is in. Latecomers can still join at any time.</p>${alive('games/avoid')&&!get('games/avoid').skip?`<button class="item" data-open="games/avoid"><span class="big">${ready()}</span><span>Questions for ${esc(get('games/avoid').name)}<small>Tap to read or change them</small></span></button>`:''}${web?'<div class="acts"><button data-a="qr">Show join code</button></div><div id="qrbox"></div>':''}`;
     else if(s.stage==='final')h=`<h2>Closing ceremony</h2><p class="hint">Only you can see the full table until the champions are revealed.</p>${table(E)}`;
     else if(g){const n=evNo()+1;h=`<h2>${n}. ${esc(g.name)}</h2>`;if(s.step==='intro')h+=`<p>${esc(g.how)}</p><p class="hint">Phones are showing the animation and this rule.</p>${TIPS[s.ev]?`<p>${TIPS[s.ev]}</p>`:''}`;else if(s.step==='play'){if(!PH[s.ev])h+=scoreRows({...g,id:s.ev});else af=`<h3>Medals</h3><p class="hint">The app works these out from the live scores when you finish. Set them by hand if you prefer.</p>${inQ()?`<div class="acts"><button data-a="finish">${need?'Tap again to finish without medals':'Finish this game and show the medals'}</button></div>`:''}`+scoreRows({...g,id:s.ev})}else h+=(s.step==='results'?medalRows(g):table(shown()))}
-    if(s.stage==='event')af+=`<div class="acts"><button data-a="skip">${arm==='skip'?'Tap again to skip':'Skip this event'}</button></div>`}
+    if(s.stage==='event'&&!played(s.ev))af+=`<div class="acts"><button data-a="skip">${arm==='skip'?'Tap again to skip':'Skip this event'}</button></div>`}
   if(tab==='people'){
     h=`<div class="acts" style="margin:0 0 14px"><button data-a="addP">Add a toddler or anyone without a phone</button><button data-a="sample">${P.some(p=>p.sample)?'Remove practice people':'Add 8 practice people'}</button></div>${P.map(p=>`<button class="item" data-open="${esc(p.k)}">${bib(p)}<span>${esc(nickOf(p))}<small>${esc([p.name!==nickOf(p)&&p.name,GRP.find(x=>x[0]===p.grp)?.[1]].filter(Boolean).join(', '))}</small></span></button>`).join('')||'<p>Nobody has joined yet.</p>'}`}
   if(tab==='events'){
-    const all=list('games');h=`<p class="hint">Tap an event to watch its animation, change the rule, move it or skip it. Phones only see events up to the current one.</p>${all.map(x=>{const n=E.findIndex(q=>q.id===x.id)+1;return`<button class="item${x.id===s.ev&&s.stage==='event'?' now':''}" data-open="${esc(x.k)}"><span class="big" style="width:28px">${n||'-'}</span><span>${esc(x.name)}<small>${x.skip?'Skipped':given(x)?'Medals given':PH[x.id]?'Phone game':'Outdoor game'}</small></span></button>`}).join('')}<div class="acts">${all.some(x=>x.skip)?`<button data-a="unskip">Bring back ${all.filter(x=>x.skip).length} skipped</button>`:''}<button data-a="addG">Add event</button><button data-a="clear">${arm==='clear'?'Tap again to clear results':'Clear results'}</button><button data-a="fresh">${arm==='fresh'?'Tap again to remove everyone too':'Start over'}</button></div>`}
+    const all=list('games');h=`<p class="hint">Tap an event to watch its animation, change the rule, move it or skip it. Phones only see events up to the current one.</p>${all.map(x=>{const n=E.findIndex(q=>q.id===x.id)+1;return`<button class="item${x.id===s.ev&&s.stage==='event'?' now':''}" data-open="${esc(x.k)}"><span class="big" style="width:28px">${n||'-'}</span><span>${esc(x.name)}<small>${x.skip?'Skipped':given(x)?'Done, medals given':shown().some(q=>q.id===x.id)?'Done, no medals':PH[x.id]?'Phone game':'Outdoor game'}</small></span></button>`}).join('')}<div class="acts">${all.some(x=>x.skip)?`<button data-a="unskip">Bring back ${all.filter(x=>x.skip).length} skipped</button>`:''}<button data-a="addG">Add event</button><button data-a="clear">${arm==='clear'?'Tap again to clear results':'Clear results'}</button><button data-a="fresh">${arm==='fresh'?'Tap again to remove everyone too':'Start over'}</button></div>`}
   setIf($('hbody'),h);setIf($('hafter'),af);
   const ph=tab==='now'&&s.stage==='event'&&s.step==='play'&&PH[s.ev];$('desk').hidden=!ph;if(ph)desk();
   if(!nx)lab='The Games are complete';
@@ -638,10 +640,15 @@ function join(){const n=$('fn').value.trim(),k=$('fk').value.trim();if(!n){$('fm
 function sendA(){const g=st().ev,L=live(g),t=$('an')?.value.trim(),P=mine(),p=P.find(x=>x.id===me.cur)||P[0];if(!t||!L||L.phase!=='open'||!p)return;document.activeElement?.blur();
   put('answers/'+L.id+'~'+p.id,{qid:L.id,game:g,pid:p.id,nick:nickOf(p),text:t,del:false},true);const nx=P.find(x=>!alive('answers/'+L.id+'~'+x.id));if(nx){me.cur=nx.id;saveMe()}draw()}
 $('bStand').onclick=()=>openIt('standings');$('bMine').onclick=()=>openIt('mine');
-$('bHost').onclick=()=>{if(!web||host||jget('maugo-pin')===HOST_PIN)return setHost(true);$('pinin').value='';$('pinmsg').textContent='';$('pin').showModal()};
+$('bHost').onclick=()=>{if(allowed)setHost(true)};
+/* the private link looks like .../olympics#host=KEY; the phone remembers it and the key is taken out of the address bar */
+async function unlock(){const m=location.hash.match(/^#host=([\w-]+)$/),key=m?.[1]||jget('maugo-key');if(m)history.replaceState(null,'',location.pathname+location.search);if(!web||!key)return;
+  const h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(key)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+  if(h!==HOST_HASH){if(m)toast('That host link is not right.',null);return}
+  allowed=true;jset('maugo-key',key);if(m||jget('maugo-host2')===true)setHost(true);else draw()}
+addEventListener('hashchange',unlock);
 const setHost=v=>{host=v;jset('maugo-host2',v);ui='';draw();scrollTo(0,0)};
-$('bFam').onclick=()=>setHost(false);$('pinno').onclick=()=>$('pin').close();
-$('pinok').onclick=()=>{if($('pinin').value.trim()!==HOST_PIN){$('pinmsg').textContent='That PIN is not right.';return}jset('maugo-pin',HOST_PIN);$('pin').close();setHost(true)};
+$('bFam').onclick=()=>setHost(false);
 
 /* ---------- details sheet ---------- */
 function openIt(k){open=k;arm='';$('sb')._h=null;sheet();grow();if(/New (person|event)/.test(alive(k)?.name))$('f-name')?.select()}
@@ -654,7 +661,7 @@ function sheet(){
   const del=(l='Remove')=>`<button data-f="del">${arm==='del'?'Tap again to remove':l}</button>`,nm=(l)=>`<label for="f-name">${l}</label><input id="f-name" data-k="name" maxlength="40" value="${esc(x.name)}">`;let h='';
   if(c==='players')h=nm('Name')+`<label for="f-nick">Nickname</label><input id="f-nick" data-k="nick" maxlength="16" value="${esc(x.nick)}"><span class="lab">Character</span><div class="pick">${GRP.map(([i,n])=>`<button data-f="grp" data-v="${i}" aria-pressed="${x.grp===i}">${n}</button>`).join('')}</div><span class="lab">Jersey colour</span><div class="sw">${COL.map((q,i)=>`<button class="${edge(q)}" data-f="color" data-v="${q}" style="--c:${q};--t:${inkOn(q)}" aria-label="${CN[i]}" aria-pressed="${hue({...x,id})===q}"></button>`).join('')}</div><div class="acts">${del()}</div>`;
   if(c==='games'){cam.sheet.set(Art.has(id)?id:'generic',{k:id},dayOf(id));const E=list('games'),i=E.findIndex(q=>q.id===id);
-    h=`<div class="acts" style="margin:0 0 6px"><button data-f="up" ${i?'':'disabled'}>Move earlier</button><button data-f="dn" ${i<E.length-1?'':'disabled'}>Move later</button><button data-f="skip">${x.skip?'Bring back':'Skip'}</button>${list('players').length>1&&!x.skip?'<button data-f="jump">Go to this event</button>':''}</div>${id==='avoid'?prep():id==='songs'?'<p class="hint">Nothing to prepare. You play each song, people type what they think it is, and you mark the answers.</p>':''}${nm('Event name')}<label for="f-how">Rule shown on phones</label><textarea id="f-how" data-k="how" rows="1" maxlength="200">${esc(x.how)}</textarea><label for="f-note">Medallists or notes, shown with the medals</label><textarea id="f-note" data-k="note" rows="1" maxlength="200">${esc(x.note)}</textarea><h3 style="margin-top:18px">Scores and medals</h3>${scoreRows({...x,id})}<div class="acts">${del('Remove event')}</div>`}
+    h=`<div class="acts" style="margin:0 0 6px"><button data-f="up" ${i?'':'disabled'}>Move earlier</button><button data-f="dn" ${i<E.length-1?'':'disabled'}>Move later</button>${x.skip?'<button data-f="skip">Bring back</button>':played(id)?'':'<button data-f="skip">Skip</button>'}${list('players').length>1&&!x.skip?`<button data-f="jump">${played(id)?'Go back to this event':'Go to this event'}</button>`:''}</div>${id==='avoid'?prep():id==='songs'?'<p class="hint">Nothing to prepare. You play each song, people type what they think it is, and you mark the answers.</p>':''}${nm('Event name')}<label for="f-how">Rule shown on phones</label><textarea id="f-how" data-k="how" rows="1" maxlength="200">${esc(x.how)}</textarea><label for="f-note">Medallists or notes, shown with the medals</label><textarea id="f-note" data-k="note" rows="1" maxlength="200">${esc(x.note)}</textarea><h3 style="margin-top:18px">Scores and medals</h3>${scoreRows({...x,id})}<div class="acts">${del('Remove event')}</div>`}
   setIf($('sb'),h);if(!s.open)s.showModal()}
 $('sx').onclick=()=>$('sheet').close();$('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').close()};
 $('sheet').addEventListener('close',()=>{document.body.append($('toast'));open=null;arm='';draw()});
@@ -675,7 +682,7 @@ $('sb').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b|
 /* ---------- start ---------- */
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({ui:ui==='form'&&!editId?ui:'',tab,grp,hair,col,fn:$('fn')?.value,fk:$('fk')?.value,an:$('an')?.value}));
 const start=d=>{if(d){ui=d.ui||'';tab=d.tab||'now';grp=d.grp||'adult';hair=d.hair??2;col=d.col||COL[0]}draw();if(d)for(const i of['fn','fk','an'])if($(i)&&d[i])$(i).value=d[i]};
-hot?.ready?hot.ready(start):start(hot?.data);
+hot?.ready?hot.ready(start):start(hot?.data);unlock();
 let lastT=0,wake=performance.now();for(const v of['pointerdown','keydown','scroll'])addEventListener(v,()=>wake=performance.now(),{passive:true});
 let seen='';(function loop(now){requestAnimationFrame(loop);if(document.hidden||now-lastT<31)return;lastT=now;const k=JSON.stringify(st())+lastKey;if(k!==seen){seen=k;wake=now}if(now-wake>180000)return;
   if(host){if(tab==='now'&&!open)cam.host.paint(now)}else cam.fam.paint(now);if(open?.startsWith('games/'))cam.sheet.paint(now)})(performance.now());
