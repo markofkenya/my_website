@@ -350,6 +350,19 @@ S.cups=(c,t,e)=>{const T=t%9.2,n=min(3,floor(T/2.1)),u=min(2.1,T-n*2.1),xs=[72,1
   if(u>1.32&&!win){const k=back((u-1.32)*5);if(hit[n]){c.save();c.translate(cx[n]+(cx[n]>260?-6:34),218);c.rotate(-.12);c.scale(k,k);burst(c,0,0,31,OCHRE);txt(c,'CRUNCH!',0,1,17,INK,62);c.restore()}else bubble(c,'Missed!',foot+30,150,k)}
   if(u<1.2&&!win)bubble(c,['Mbele!','Kulia!','Kushoto!','Mbele!'][n],i2(n)?e.X1-52:e.X0+54,124,back(u*4),PAPER,INK,i2(n)?1:-1)};
 const i2=n=>n%2;
+const card=(c,x,y,r,k,up,n)=>{c.save();c.translate(x,y);c.rotate(r);c.scale(k,k);box(c,-7.6,-10.6,15.2,21.2,0,INK);box(c,-6.6,-9.6,13.2,19.2,0,up?PAPER:CORAL);if(up){if(n)txt(c,n,0,.8,14,CORAL);else poly(c,[[0,-5],[4,0],[0,5],[-4,0]],n===0?INK:CORAL)}else{c.lineWidth=1.2;c.strokeStyle=PAPER;c.strokeRect(-4.4,-7.4,8.8,14.8)}c.restore()};
+const spoon1=(c,x,y,r,k=1)=>{c.save();c.translate(x,y);c.rotate(r);c.scale(k,k);c.lineCap='round';pl(c,[[0,13],[0,-8]],3.4,PAPER);disc(c,0,-14,6.2,PAPER,8.6);disc(c,.8,-13.6,3.8,MIST,5.8);c.restore()};
+/* pass, pass, pass... one player has four the same, takes a spoon, and everybody dives */
+S.spoons=(c,t,e)=>{const T=t%8.6,B=.85,X=[50,136,264,350],F=[1,1,-1,-1],grab=[4.55,3.75,4.68,9],passing=T<3.4,n=floor(T/B),u=T/B-n,dive=T>4.4&&T<5.15,end=T>5.15,tx=[[150,254,.25],[200,256,0],[250,254,-.25]],own=[0,1,2],hands=[];
+  X.forEach((x,i)=>{const has=T>grab[i]+.16,near_=T>grab[i]-.2&&T<grab[i]+.22||i===3&&dive,lose=i===3&&end,k=near_?1:0,nod=passing?hop(u)*.1:0;
+    const pose=has&&(end||i===1&&T>4.05)?{...cheer(t,i),air:end?hop((t*1.25+i*.3)%1)*15:0}:lose?{la:[1.0,1.9],ra:[.4,1.2],lean:.16+sin(t*3)*.03,mood:'sad'}:near_?{lean:i%3?.42:.62,la:[1.25,.12],ra:[.6,1.2],mood:'open'}:{la:[.62+nod,1.25-nod],ra:[.5,1.3],lean:.05+nod*.5,mood:i===1&&T>2.9?'open':'smile'};
+    const f=fig(c,{x,y:270,s:1.16,face:F[i],skin:[1,0,3,4][i],hair:[3,2,5,0][i],wrap:i===2?OCHRE:CORAL,shirt:[OCHRE,TEAL,INK,PAPER][i],flat:1,...pose,hold:(c,h)=>{if(has)spoon1(c,h[0],h[1]-9,0,1.05);else if(!near_&&!lose&&T<4.4)for(let j=0;j<4;j++)card(c,h[0]+3+(j-1.5)*4.4,h[1]-9+abs(j-1.5)*1.3,(j-1.5)*.2,.86,1,0)}});hands[i]=f.hand});
+  poly(c,[[26,234],[374,234],[398,262],[2,262]],TEAL);poly(c,[[2,262],[398,262],[398,302],[2,302]],dk(TEAL,.3));poly(c,[[2,268],[398,268],[398,274],[2,274]],OCHRE);
+  if(passing){const at=[[88,243],[160,239],[240,239],[312,243]],q=ease(u);for(let i=0;i<4;i++){const a=at[i],b=at[(i+1)%4],w=i===3;card(c,lerp(a[0],b[0],q),lerp(a[1],b[1],q)+(w?hop(q)*3:-hop(q)*3),lerp(0,w?-6.28:.5,q)*(w?1:hop(q)),.92,0)}bubble(c,'Pass!',200,112,back(u*4)*(u>.8?0:1),PAPER,INK,0)}
+  tx.forEach(([x,y,r],i)=>{const g=grab[own[i]],k=ease((T-g)/.16);if(k>=1)return;const h=hands[own[i]];spoon1(c,lerp(x,h[0],k),lerp(y,h[1],k),lerp(r+(r?r>0?1.2:-1.2:1.57),0,k),1.05)});
+  if(T>3&&T<4.5){const k=back((T-3)*4);c.save();c.translate(136,104);c.scale(k,k);poly(c,[[-6,14],[8,14],[2,32]],PAPER);box(c,-42,-18,84,34,0,PAPER);for(let j=0;j<4;j++)card(c,-27+j*18,-1,0,1.02,1,'5');c.restore()}
+  if(dive)for(let i=0;i<10;i++){const k=(T-4.4)/.75,a=PI+rnd(i)*PI;card(c,200+cos(a)*110*k,238+sin(a)*120*k+90*k*k,i+k*7,.85,i%2,0)}
+  if(end)bubble(c,'Kijiko wapi?',330,72,back((T-5.3)*4)*(T>8.2?0:1),PAPER,INK,1)};
 S.generic=(c,t,e)=>{S.crowd(c,t,{...e,d:{}});flame(c,e.X1-44,236,1,t);poly(c,[[e.X1-58,236],[e.X1-30,236],[e.X1-38,276],[e.X1-50,276]],'#e3a548')};
 S.podium=(c,t,e)=>{const d=e.d,tier=d.tiers||[[],[],[]],w=min(122,(e.X1-e.X0-24)/3),X=[200,200-w,200+w],hh=[92,64,44],dl=d.now?[0,0,0]:[1.9,1.0,.2];if(d.fire)fireworks(c,t,e);
   [2,1,0].forEach(i=>{const k=back((t-dl[i])/.55),h=hh[i]*max(0,k),x=X[i],y=292-h,cols=[OCHRE,'#a9c4c8','#c47a4a'];if(h<2)return;
@@ -362,7 +375,7 @@ S.closing=(c,t,e)=>{fireworks(c,t,e);poly(c,[[164,214],[236,214],[218,256],[182,
   [[62,'adult',3],[116,'kid',2],[288,'teen',1],[342,'elder',4]].forEach(([x,g,h],i)=>fig(c,{...look('c'+i,g,h),hair:h,x,y:284,face:x<200?1:-1,shirt:[CORAL,OCHRE,SKY,TEAL][i],...cheer(t,i),air:hop((t*1.1+i*.35)%1.5)*18}))};
 S.star=(c,t,e)=>{const d=e.d,l=look(d.id||'s',d.grp,d.hair);const bgc=pickBg(d.color||INK,[OCHRE,CORAL]);rays(c,e,t,bgc,mix(bgc,PAPER,.28));
   fig(c,{...l,x:200,y:278,s:l.s*1.75,shirt:d.color||OCHRE,no:d.num?String(d.num):'',...cheer(t),air:hop((t%1.1)/.7)*24});confetti(c,t,e,44,[PAPER,CORAL,INK])};
-const STILL={team:3.2,podium:4,potato:3.7,avoid:4.2,sticks:2.7,cups:1.5,closing:2,star:2,crowd:1.6};
+const STILL={team:3.2,podium:4,potato:3.7,avoid:4.2,sticks:2.7,cups:1.5,spoons:5.8,closing:2,star:2,crowd:1.6};
 
 /* ---------- a stage draws one scene on one canvas ---------- */
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -396,18 +409,21 @@ const base={'state/now':{stage:'lobby',at:0}};
 ['songs','Guess 10 Kenyan songs','Choose the music you like. When a song plays, type its name on your phone. One point for each correct answer.'],
 ['kati','Kati','Dodge the ball from both ends. Get hit and you are out. Last one in wins.'],
 ['avoid','Try not to guess my answers','The host has answers in mind. Type your own, and score a point if it fits the question but isn\'t one of the host\'s.'],
-['stack','Cup stack race','Two race at a time, each with 20 cups set out in a line. Fetch one cup at a time, nearest or farthest first, and run back to stack it. First to stack all 20 goes through.'],
 ['sticks','3 Sticks','One step in each gap, no touching a stick. The last stick moves to where the best jumper lands.'],
+['spoons','Spoons','Pass one card to the left at a time. Get four the same and grab a spoon, then everyone grabs. Miss out and you are out. Last one in wins.'],
+['stack','Cup stack race','Two race at a time, each with 20 cups set out in a line. Fetch one cup at a time, nearest or farthest first, and run back to stack it. First to stack all 20 goes through.'],
 ['cups','Blind stomp the cup','Put on the blindfold and follow the crowd\'s shouts. Most cups crushed in one minute wins. Shoes on, one stomper at a time.']
 ].forEach(([id,name,how],i)=>base['games/'+id]={name,how,pos:i,score:{},gold:[],silver:[],bronze:[],note:'',at:0});
 
 const OLD=['Listen, then type the song on your phone. One point for each correct answer.','Dodge the ball from both ends. Count a point for each player still in when time is up.','Pairs tie their inside legs together. First pair over the line wins.','The host has secret answers. Type one that fits the question but is not on the host\'s list to score a point.','Two race at a time, with 20 cups each. Run from end to end and stack one cup at a time. First to stack them all goes through to the next round.'];
 /* notes only the host sees */
-const TIPS={threelegged:'To tie: a wide strip of soft cloth, such as a leso, scarf or old T-shirt. Tie it just above the ankles in a bow, loose enough to slide two fingers under. No rope, string or cable ties.',stack:'Give each racer a line of 20 cups, about half a metre apart, with a stacking spot at one end.'};
+const TIPS={spoons:'Sit in a circle. Put out one spoon fewer than there are players, and use one set of four cards for each player: for 6 people, all the aces, 2s, 3s, 4s, 5s and 6s. Deal four each. After every round, take away one spoon and one set. More than 13 people? Play two circles, then a final.',threelegged:'To tie: a wide strip of soft cloth, such as a leso, scarf or old T-shirt. Tie it just above the ankles in a bow, loose enough to slide two fingers under. No rope, string or cable ties.',stack:'Give each racer a line of 20 cups, about half a metre apart, with a stacking spot at one end.'};
 /* ---------- saved data ---------- */
 let items={},dirty={},db=null;{const s=jget('fam-olympics')||{};items=s.items||{};dirty=s.dirty||{}}
 const keep=()=>jset('fam-olympics',{items,dirty}),get=k=>{const x=items[k];return x&&OLD.includes(x.how)?{...x,how:base[k]?.how||x.how}:x||base[k]},alive=k=>{const x=get(k);return x&&!x.del?x:null},arr=x=>Array.isArray(x)?x:[];
-const list=c=>[...new Set([...Object.keys(base),...Object.keys(items)])].filter(k=>k.startsWith(c+'/')&&alive(k)&&!/^games\/(rounders|tug|ten|blada|sack)$/.test(k)).map(k=>({...get(k),k,id:k.split('/')[1],o:get(k).pos??base[k]?.pos??get(k).n??0})).sort((a,b)=>a.o-b.o);
+/* a saved position only counts if it was set after the running order last changed */
+const ORD=2,posOf=k=>{const x=get(k),b=base[k]?.pos;return(b==null||x.ord===ORD?x.pos:null)??b??x.n??0};
+const list=c=>[...new Set([...Object.keys(base),...Object.keys(items)])].filter(k=>k.startsWith(c+'/')&&alive(k)&&!/^games\/(rounders|tug|ten|blada|sack)$/.test(k)).map(k=>({...get(k),k,id:k.split('/')[1],o:posOf(k)})).sort((a,b)=>a.o-b.o);
 const synced={},busy={},status=s=>$('status').textContent=s;
 async function flush(k){const c=k.split('/')[0];if(!db||!synced[c]||busy[k]||!dirty[k])return;busy[k]=1;const o=items[k];
   try{await db.save(k,o);if(items[k]===o)delete dirty[k];keep();if(!Object.keys(dirty).length)status(web?'Live on every phone':'Saved')}
@@ -714,7 +730,7 @@ $('sb').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(!b|
   if(f!=='del')arm='';
   if(f==='grp')put(k,{grp:v,hair:null});if(f==='color')put(k,{color:v});if(f==='genre')setPick(id,v);
   if(f==='ready'){const old=JSON.stringify(keys);useReady();saveKeys();$('sb')._h=null;draw();return toast('Questions are back',()=>{keys=JSON.parse(old);saveKeys();$('sb')._h=null})}
-  if(f==='up'||f==='dn'){const E=list('games'),i=E.findIndex(q=>q.id===id),j=i+(f==='up'?-1:1);[E[i],E[j]]=[E[j],E[i]];E.forEach((q,n)=>{if(q.o!==n||q.pos==null)put(q.k,{pos:n},true)});draw()}
+  if(f==='up'||f==='dn'){const E=list('games'),i=E.findIndex(q=>q.id===id),j=i+(f==='up'?-1:1);[E[i],E[j]]=[E[j],E[i]];E.forEach((q,n)=>{if(q.o!==n||q.ord!==ORD)put(q.k,{pos:n,ord:ORD},true)});draw()}
   if(f==='skip'){const go=x.skip?()=>draw():leave(id);put(k,{skip:!x.skip},true);go()}
   if(f==='jump'){tab='now';open=null;$('sheet').close();goTo({stage:'event',ev:id,step:'intro'})}
   if(f==='del'){if(arm!=='del'){arm='del';return sheet()}const prev=[[k,{...get(k),del:false}]],go=c==='games'?leave(id):()=>draw();put(k,{del:true},true);
